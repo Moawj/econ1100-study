@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-exam="final">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice exam — ECON*1100 Final Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="exam">
+  <header id="site-header"></header>
+  <main>
+    <!-- Start -->
+    <div id="start" class="start-panel">
+      <div class="page-head">
+        <h1>Practice exam</h1>
+        <p id="exam-desc"></p>
+      </div>
+      <h2 style="margin-top:0">Choose an exam</h2>
+      <div class="chip-row" role="radiogroup" aria-label="Exam version" id="versions"></div>
+      <p class="muted" id="version-note"></p>
+      <h2>Rules</h2>
+      <ul class="rules" id="rules"></ul>
+      <p><label class="inline"><input type="checkbox" id="untimed"> Practice without the timer</label></p>
+      <div class="btn-row" style="margin-top:18px">
+        <button class="btn" type="button" id="begin">Start the exam</button>
+        <button class="btn secondary" type="button" id="resume" hidden>Resume exam in progress</button>
+      </div>
+      <div id="history"></div>
+    </div>
+
+    <!-- In progress -->
+    <div id="exam" hidden>
+      <div class="exam-layout">
+        <div id="questions"></div>
+        <aside class="exam-side" id="side" aria-label="Exam progress">
+          <div class="timer" id="timer" role="timer" aria-live="off"></div>
+          <div class="pace" id="pace"></div>
+          <div class="btn-row" style="margin-bottom:8px">
+            <button class="btn" type="button" id="submit">Submit exam</button>
+            <button class="btn quiet grid-toggle" type="button" id="toggle-grid" aria-expanded="false">Questions</button>
+          </div>
+          <div class="qgrid" id="grid"></div>
+          <div class="legend">
+            <span><span class="kbd" style="background:var(--ink);color:var(--paper)">12</span> answered</span>
+            <span><span class="kbd">12</span> not answered; a gold dot means flagged</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results" hidden>
+      <div class="exam-layout">
+        <div>
+          <h1 id="res-title">Exam results</h1>
+          <p class="score-big" id="res-score"></p>
+          <p class="muted" id="res-sub"></p>
+          <h2>By topic</h2>
+          <div class="table-wrap"><table class="breakdown" id="by-topic"></table></div>
+          <h2>By question type</h2>
+          <div class="table-wrap"><table class="breakdown" id="by-kind"></table></div>
+          <h2>Review</h2>
+          <div class="chip-row" id="review-filter" role="group" aria-label="Show">
+            <button class="chip" type="button" data-f="missed" aria-pressed="true">Missed</button>
+            <button class="chip" type="button" data-f="flagged" aria-pressed="false">Flagged</button>
+            <button class="chip" type="button" data-f="all" aria-pressed="false">All questions</button>
+          </div>
+          <div id="review"></div>
+          <div class="btn-row" style="margin-top:20px">
+            <button class="btn" type="button" id="new-exam">Take another exam</button>
+            <a class="btn secondary" href="quiz.html">Practice weak topics</a>
+          </div>
+        </div>
+        <aside class="exam-side">
+          <div class="qgrid" id="res-grid" style="display:grid"></div>
+          <div class="legend"><span id="res-legend"></span></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="../course.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="data/bank.js"></script>
+  <script src="data/exam.js"></script>
+  <script src="../assets/pages/exam.js"></script>
+</body>
+</html>

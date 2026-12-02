@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-exam="final">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quizzes — ECON*1100 Final Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="quiz">
+  <header id="site-header"></header>
+  <main>
+    <div id="picker">
+      <div class="page-head">
+        <h1>Topic quizzes</h1>
+        <p id="page-intro">Pick a topic. You'll see whether each answer is right, and why, before moving on. Answer choices are shuffled every time.</p>
+        <p id="saa-note" hidden><strong>Select all that apply</strong> questions are scored like the <span id="exam-word">exam</span>: partial credit for picking some of the correct options, but <strong>any wrong pick scores 0</strong>.</p>
+      </div>
+      <div class="btn-row" style="margin-bottom:18px">
+        <label class="inline">Length
+          <select id="length">
+            <option value="10">10 questions</option>
+            <option value="all">Every question in the topic</option>
+          </select>
+        </label>
+      </div>
+      <ul class="topic-picker" id="topic-list"></ul>
+    </div>
+
+    <div id="runner" hidden>
+      <div class="qcard">
+        <div class="progress-line" aria-hidden="true"><span id="bar"></span></div>
+        <div class="q-meta"><span id="q-pos"></span><span id="q-topic"></span><span id="q-kind"></span></div>
+        <div id="stem"></div>
+        <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+        <div id="feedback"></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="check" hidden>Check answer</button>
+          <button class="btn" type="button" id="next" hidden>Next question</button>
+          <button class="btn quiet" type="button" id="quit">End quiz</button>
+        </div>
+        <p class="muted" id="keys-hint" style="margin-top:14px;font-size:0.9rem"></p>
+      </div>
+    </div>
+
+    <div id="results" hidden>
+      <div class="qcard">
+        <h1 id="r-title">Quiz complete</h1>
+        <p class="score-big" id="r-score"></p>
+        <p class="muted" id="r-sub"></p>
+        <div class="btn-row" style="margin:18px 0 30px">
+          <button class="btn" type="button" id="retry-missed">Retry the ones I missed</button>
+          <button class="btn secondary" type="button" id="again">New quiz on this topic</button>
+          <button class="btn quiet" type="button" id="back">All topics</button>
+        </div>
+        <div id="review"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../course.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="data/bank.js"></script>
+  <script src="../assets/pages/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-exam="final">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards — ECON*1100 Final Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="flashcards">
+  <header id="site-header"></header>
+  <main>
+    <div class="page-head">
+      <h1>Flashcards</h1>
+      <p id="page-intro">Key terms, definitions and rules. Flip a card, then mark whether you knew it.</p>
+    </div>
+
+    <div class="fc-wrap">
+      <div class="chip-row" id="topics" role="group" aria-label="Topic"></div>
+      <div class="btn-row" style="margin-bottom:18px">
+        <label class="inline"><input type="checkbox" id="learning-only"> Only cards I'm still learning</label>
+        <button class="btn quiet" type="button" id="shuffle">Shuffle</button>
+        <button class="btn quiet" type="button" id="reset">Reset progress</button>
+      </div>
+
+      <div class="fc-meta"><span id="position"></span><span id="known-count"></span></div>
+      <div class="fc-progress" aria-hidden="true"><span id="known-bar"></span></div>
+
+      <div id="stage">
+        <div class="card-stage">
+          <button class="flashcard" id="card" type="button" aria-live="polite">
+            <div class="face front"><span class="topic-tag" id="front-topic"></span><div class="text" id="front-text"></div><span class="hint">Click or press Space to flip</span></div>
+            <div class="face back"><span class="topic-tag" id="back-topic"></span><div class="text" id="back-text"></div></div>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn quiet" type="button" id="prev">Previous</button>
+          <button class="btn secondary" type="button" id="again">Still learning</button>
+          <button class="btn" type="button" id="got">Got it</button>
+          <button class="btn quiet" type="button" id="next">Next</button>
+        </div>
+        <p class="muted" style="margin-top:14px;font-size:0.9rem">Keys: <span class="kbd">Space</span> flip, <span class="kbd">←</span> <span class="kbd">→</span> move, <span class="kbd">G</span> got it, <span class="kbd">L</span> still learning.</p>
+      </div>
+      <div id="empty" hidden>
+        <p class="lead"><strong>You know every card in this set.</strong></p>
+        <p>Turn off "Only cards I'm still learning" to review them all, or pick another topic.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../course.js"></script>
+  <script src="../assets/common.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="../assets/pages/flashcards.js"></script>
+</body>
+</html>

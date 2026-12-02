@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Study</title>
+  <meta name="description" content="Reading, flashcards, topic quizzes and timed practice exams for every exam in the course.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='1' width='16' height='2.5' rx='1' fill='%232546c9'/%3E%3Crect y='5' width='11' height='2.5' rx='1' fill='%230e8570'/%3E%3Crect y='9' width='14' height='2.5' rx='1' fill='%23a8378a'/%3E%3Crect y='13' width='8' height='2.5' rx='1' fill='%23b98200'/%3E%3C/svg%3E">
+</head>
+<body data-page="course">
+  <header id="site-header"></header>
+  <main>
+    <!-- Everything on this page comes from course.js; see assets/pages/hub.js. -->
+    <section class="hero">
+      <div>
+        <p class="muted" id="course-name" style="margin-bottom:0.4em"></p>
+        <h1 id="hub-title"></h1>
+        <p class="when" id="hub-when"></p>
+        <p class="countdown" id="countdown"></p>
+        <div class="btn-row" id="hub-buttons">
+          <a class="btn" id="go-exam" href="#">Take the practice exam</a>
+          <a class="btn secondary" id="go-read" href="#">Start reading</a>
+        </div>
+      </div>
+      <figure class="lanes live" id="hub-lanes" aria-label="Best practice exam score for each exam">
+        <div class="lane-box">
+          <span class="barrier-label" aria-hidden="true">target 80%</span>
+          <div class="barrier-line" aria-hidden="true"></div>
+        </div>
+        <figcaption class="lanes-caption">Your best practice exam score for each exam.</figcaption>
+      </figure>
+    </section>
+
+    <div class="home-grid">
+      <section aria-labelledby="exams-h">
+        <h2 id="exams-h" style="margin-top:0">Exams</h2>
+        <ul class="study-list" id="exam-list"></ul>
+      </section>
+
+      <aside aria-labelledby="facts-h" id="facts-wrap">
+        <h2 id="facts-h" style="margin-top:0">About the course</h2>
+        <dl class="facts" id="facts"></dl>
+      </aside>
+    </div>
+  </main>
+
+  <script src="course.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/hub.js"></script>
+</body>
+</html>
