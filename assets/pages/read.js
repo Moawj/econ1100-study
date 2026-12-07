@@ -13,3 +13,13 @@
       sections.forEach(s => s && obs.observe(s));
     })();
   
+
+/* Read page figures: <div class="fig" data-fig="name"></div>, specs in data/figures.js (window.FIGURES). */
+(function () {
+  const figs = window.FIGURES || {};
+  document.querySelectorAll('[data-fig]').forEach(el => {
+    const spec = figs[el.getAttribute('data-fig')];
+    if (spec) el.innerHTML = Study.renderChart(spec);
+    else el.textContent = 'Missing figure: ' + el.getAttribute('data-fig');
+  });
+})();

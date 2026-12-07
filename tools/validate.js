@@ -41,7 +41,7 @@ if (dates.some((d, i) => i && d < dates[i - 1])) warn('course.js: exams are not 
 
 /* ---------- each exam ---------- */
 const KINDS = ['concept', 'calc', 'code', 'graph'];
-const CHARTS = ['line', 'hist', 'box'];
+const CHARTS = ['line', 'hist', 'box', 'diagram'];
 
 function loadData(dir, files) {
   const w = {};
@@ -79,6 +79,7 @@ function checkQuestion(q, where, topics, ids) {
   if (q.kind === 'graph' && !q.chart) warn(at + ': kind is graph but there is no chart');
   if (q.chart && CHARTS.indexOf(q.chart.type) < 0) err(at + ': chart.type must be ' + CHARTS.join(', '));
   if (q.chart && !q.chart.title) err(at + ': chart.title is missing');
+  if (q.chart && q.chart.type === 'diagram' && !(q.chart.lines && q.chart.lines.length && q.chart.x && q.chart.y)) err(at + ': diagram needs lines, x and y ranges');
   const text = [q.q, q.ctx || '', q.why || ''].concat(q.options || []).join(' ');
   if ((text.match(/`/g) || []).length % 2) warn(at + ': odd number of backticks');
   if (/\bTODO\b/.test(text)) warn(at + ': still has TODO text');

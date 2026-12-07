@@ -102,6 +102,30 @@ C['x40'] = '$900 billion; cut' if 300 + 0.6*1000 == 900 else 'x'
 C['sv15'] = '2020'
 C['gr15'] = 'It shrinks: +90, +60, +40, +25' if [240-150, 300-240, 340-300, 365-340] == [90, 60, 40, 25] else 'x'
 
+# --- Added Dec 7: Chapters 2, 3, 14 and new graph questions ---
+ppf = lambda x: 10 * math.sqrt(1 - (x / 10) ** 2)
+C['pp8'] = f'{8 - 4.36:.2f} units of Y' if abs(ppf(9) - 4.36) < 0.005 and ppf(6) == 8 else 'x'
+C['pp9'] = f'{(70 - 40) // (30 - 20)} computers'
+C['x82'] = f'{30 - 0} planes'
+def eq(a, b, c, d):  # Qd = a − bP, Qs = c + dP
+    P = (a - c) / (b + d); return P, a - b * P
+P, Q = eq(100, 2, 20, 2); C['mk15'] = f'P = ${P:.0f}, Q = {Q:.0f}'
+P, Q = eq(120, 4, 30, 2); C['x95'] = f'P = ${P:.0f}, Q = {Q:.0f}'
+C['op3'] = f'−${-(640 - 700)} billion'
+C['op4'] = f'−${-((640 - 700) + (210 - 190) + (150 - 180) - 20)} billion'
+C['op5'] = f'+${500 - 420} billion'
+C['op7'] = f'€{540 / 1.35:.0f}'
+C['op11'] = f'−${-(300 - 340)} billion'
+C['x97'] = f'−${-((856 - 1108) + (325 - 256) + (392 - 315) - 60)}'
+C['x98'] = f'€{275 / 1.35:.2f}'
+C['x101'] = f'{(2000 - 1300 - 400) - 350}'.replace('-', '−')
+C['x88'] = f'${(1000 - 300 / (1 - 0.6)) * (1 - 0.6):.0f} billion'
+C['ae17'] = f'{1 - 100 / (600 - 400)}'
+C['un15'] = f'{700 - 300}'
+C['x87'] = f'{500} to {300} workers'
+# x89: AD2 is P = 10 − Y (in plot units), LRAS at plot Y = 6 → plot P = 4, labelled 100; plot Y 6 labelled 2.0
+C['x89'] = '$2.0 trillion and 100' if 10 - 6 == 4 else 'x'
+
 bad = 0
 for q in qs:
     if q['kind'] == 'calc' and q['id'] not in C:

@@ -27,7 +27,7 @@ window.COURSE = {
   facts: [
     ['Textbook', 'Hubbard, O\'Brien, Serletis and Childs, Macroeconomics, 4th Canadian edition.'],
     ['Exams', 'The final: 80 multiple-choice questions, closed book, basic calculator. Reading, flashcards, topic quizzes and a timed practice exam.'],
-    ['Built from', 'Your master curriculum map of the 210 professor-selected practice questions (Sets 1–5). Chapters 2, 3 and 14 are coming soon.'],
+    ['Built from', 'Your master curriculum map of the 210 professor-selected practice questions (Sets 1–5), plus the supplemental map for Chapters 2, 3 and 14.'],
     ['Progress', 'Known cards, best quiz scores and exam history are saved in this browser only.']
   ],
   exams: [
@@ -36,11 +36,13 @@ window.COURSE = {
       label: 'Final',
       date: '2026-12-10T00:00:00-05:00',
       format: '80 multiple-choice questions in 2 hours. Closed book and closed notes; a basic calculator is allowed. All assigned readings except Chapter 15.',
-      blurb: 'GDP, unemployment and inflation, growth, AE and AD–AS, money and banking, monetary and fiscal policy, Phillips curves.',
+      blurb: 'Trade-offs and markets, GDP, unemployment and inflation, growth, AE and AD–AS, money and banking, monetary and fiscal policy, Phillips curves, the open economy.',
       questions: 80,
       minutes: 120,
       topics: {
         intro: 'Economics and macroeconomics',
+        ppf: 'Trade-offs and the PPF',
+        markets: 'Demand, supply and equilibrium',
         gdp: 'Measuring GDP and national income',
         unemp: 'Unemployment',
         infl: 'Inflation and price indexes',
@@ -51,14 +53,15 @@ window.COURSE = {
         money: 'Money, banks and the Bank of Canada',
         monpol: 'Monetary policy',
         fiscal: 'Fiscal policy',
-        phillips: 'Inflation, unemployment and expectations'
+        phillips: 'Inflation, unemployment and expectations',
+        open: 'The open economy'
       },
       copy: {
         flashcards: 'Definitions, formulas and cause-and-effect chains. Flip a card, then mark whether you knew it.',
         quiz: 'Pick a topic. You\'ll see whether each answer is right, and why, before moving on. Answer choices are shuffled every time.'
       },
       exam: {
-        desc: '80 multiple-choice questions in 120 minutes, built like the real final: definitions, calculations, graph reading and policy scenarios across Chapters 1 and 4–13.',
+        desc: '80 multiple-choice questions in 120 minutes, built like the real final: definitions, calculations, graph reading and policy scenarios across Chapters 1–14.',
         labelA: 'Exam A: 80 new questions',
         labelB: 'Exam B: 80 drawn from the quiz bank',
         rules: [

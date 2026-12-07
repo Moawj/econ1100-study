@@ -183,8 +183,68 @@
     return chartFrame(spec, W, H, s);
   }
 
+  /* Economics diagram: straight or smooth curves in data coordinates, labelled points, arrows.
+     { type: 'diagram', title, note?, xLabel, yLabel, x: [min, max], y: [min, max],
+       xTicks?: [[v, 'label']], yTicks?: [[v, 'label']],
+       lines: [{ pts: [[x, y], ...], label?, style?, dash?, at?: 'end'|'start', dx?, dy? }]  (3+ pts = smooth curve)
+       points?: [{ x, y, label, guide?, dx?, dy? }], arrows?: [{ from: [x, y], to: [x, y] }],
+       texts?: [{ x, y, text, style?, anchor? }] } */
+  const DSTYLE = { accent: 'var(--accent)', ref: 'var(--ink-2)', ink: 'var(--ink)', bad: 'var(--bad)', t0: 'var(--t0)', t1: 'var(--t1)', t2: 'var(--t2)', t3: 'var(--t3)' };
+  function diagramChart(spec) {
+    const W = 720, H = spec.note ? 430 : 410, L = 70, R = 130, T = spec.note ? 76 : 60, B = 58;
+    const pw = W - L - R, ph = H - T - B, xr = spec.x, yr = spec.y;
+    const X = v => L + (v - xr[0]) / (xr[1] - xr[0]) * pw;
+    const Y = v => T + (1 - (v - yr[0]) / (yr[1] - yr[0])) * ph;
+    const col = st => DSTYLE[st || 'accent'] || st;
+    let s = '<defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-2)"/></marker></defs>';
+    s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ph) + '" stroke="var(--ink-2)"/>';
+    s += '<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (L + pw) + '" y2="' + (T + ph) + '" stroke="var(--ink-2)"/>';
+    (spec.xTicks || []).forEach(t => { s += '<text x="' + X(t[0]) + '" y="' + (T + ph + 18) + '" text-anchor="middle" font-size="12" fill="var(--ink-2)">' + esc(String(t[1])) + '</text>'; });
+    (spec.yTicks || []).forEach(t => { s += '<text x="' + (L - 8) + '" y="' + (Y(t[0]) + 4) + '" text-anchor="end" font-size="12" fill="var(--ink-2)">' + esc(String(t[1])) + '</text>'; });
+    s += '<text x="' + (L + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="13" fill="var(--ink-2)">' + esc(spec.xLabel || '') + '</text>';
+    s += '<text x="' + L + '" y="' + (T - 12) + '" font-size="13" fill="var(--ink-2)">' + esc(spec.yLabel || '') + '</text>';
+    function path(pts) {
+      const P = pts.map(p => [X(p[0]), Y(p[1])]);
+      if (P.length < 3) return 'M' + P[0][0] + ' ' + P[0][1] + 'L' + P[1][0] + ' ' + P[1][1];
+      let d = 'M' + P[0][0] + ' ' + P[0][1];
+      for (let i = 0; i < P.length - 1; i++) {
+        const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+        d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ',' + (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ',' + p2[0] + ' ' + p2[1];
+      }
+      return d;
+    }
+    (spec.lines || []).forEach(ln => {
+      const c = col(ln.style);
+      s += '<path d="' + path(ln.pts) + '" fill="none" stroke="' + c + '" stroke-width="2.5"' + (ln.dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+      if (ln.label) {
+        const e = ln.at === 'start' ? ln.pts[0] : ln.pts[ln.pts.length - 1];
+        s += '<text x="' + (X(e[0]) + (ln.dx === undefined ? 6 : ln.dx)) + '" y="' + (Y(e[1]) + (ln.dy === undefined ? 4 : ln.dy)) + '" font-size="13" font-weight="700" fill="' + c + '">' + esc(ln.label) + '</text>';
+      }
+    });
+    (spec.arrows || []).forEach(a => {
+      s += '<line x1="' + X(a.from[0]) + '" y1="' + Y(a.from[1]) + '" x2="' + X(a.to[0]) + '" y2="' + Y(a.to[1]) + '" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#dg-arrow)"/>';
+    });
+    (spec.points || []).forEach(p => {
+      if (p.guide) {
+        s += '<line x1="' + X(p.x) + '" y1="' + Y(p.y) + '" x2="' + X(p.x) + '" y2="' + (T + ph) + '" stroke="var(--ink-2)" stroke-dasharray="3 4"/>';
+        s += '<line x1="' + L + '" y1="' + Y(p.y) + '" x2="' + X(p.x) + '" y2="' + Y(p.y) + '" stroke="var(--ink-2)" stroke-dasharray="3 4"/>';
+      }
+      s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="5" fill="var(--ink)"/>';
+      if (p.label) s += '<text x="' + (X(p.x) + (p.dx === undefined ? 8 : p.dx)) + '" y="' + (Y(p.y) + (p.dy === undefined ? -8 : p.dy)) + '" font-size="14" font-weight="700" fill="var(--ink)">' + esc(p.label) + '</text>';
+    });
+    (spec.texts || []).forEach(t => {
+      s += '<text x="' + X(t.x) + '" y="' + Y(t.y) + '" font-size="12" fill="' + col(t.style || 'ref') + '"' + (t.anchor ? ' text-anchor="' + t.anchor + '"' : '') + '>' + esc(t.text) + '</text>';
+    });
+    return chartFrame(spec, W, H, s);
+  }
+
   function renderChart(spec) {
     if (!spec) return '';
+    if (spec.type === 'diagram') {
+      /* The note goes in an HTML caption so it wraps on narrow screens. */
+      const bare = Object.assign({}, spec, { note: '' });
+      return '<figure class="chart dg">' + diagramChart(bare) + (spec.note ? '<figcaption class="dg-note">' + esc(spec.note) + '</figcaption>' : '') + '</figure>';
+    }
     const svg = spec.type === 'line' ? lineChart(spec) : spec.type === 'hist' ? histChart(spec) : boxChart(spec);
     return '<figure class="chart">' + svg + '</figure>';
   }

@@ -480,3 +480,12 @@ select { font: inherit; padding: 6px 8px; border-radius: var(--radius-s); border
 .lanes.live .lane:nth-of-type(4n+3) .lane-bar { background: var(--t2); }
 .lanes.live .lane:nth-of-type(4n+4) .lane-bar { background: var(--t3); }
 .lanes.live .barrier-line, .lanes.live .barrier-label { left: calc(130px + (100% - 130px) * 0.8); }
+
+/* Economics diagrams */
+.chart.dg .dg-note { margin: 2px 10px 6px; font-size: 0.86rem; color: var(--ink-2); }
+/* Larger labels on phones, where the SVG is scaled down to about half size. */
+@media (max-width: 640px) {
+  .chart.dg svg text { font-size: 20px; }
+  .chart.dg svg text[font-size="12"] { font-size: 16px; }
+  .chart.dg { padding: 4px; }
+}
