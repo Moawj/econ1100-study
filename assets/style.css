@@ -206,7 +206,29 @@ select { font: inherit; padding: 6px 8px; border-radius: var(--radius-s); border
 .source { color: var(--ink-2); font-size: 0.95rem; margin-top: -0.3em; }
 .lead { font-size: 1.12rem; }
 .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 var(--radius-s) var(--radius-s) 0; margin: 1em 0; }
-.formula { font-family: var(--mono); font-size: 0.95rem; background: var(--paper-2); border: 1px solid var(--rule); padding: 10px 14px; border-radius: var(--radius-s); margin: 0.6em 0 1em; }
+.formula { font-size: 1rem; background: var(--paper-2); border: 1px solid var(--rule); padding: 6px 14px; border-radius: var(--radius-s); margin: 0.6em 0 0; overflow-x: auto; overflow-y: hidden; }
+.formula .katex-display { margin: 0.55em 0; }
+.formula + .vars, .formula + .worked { margin-top: 0; }
+/* Variable definitions and worked examples under each formula */
+.vars { font-size: 0.93rem; background: var(--paper-2); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--radius-s) var(--radius-s); padding: 8px 14px 10px; margin: 0 0 0.4em; }
+.vars dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; }
+.vars dt { font-weight: 400; white-space: nowrap; }
+.vars dd { margin: 0; color: var(--ink-2); }
+.vars p { margin: 6px 0 0; color: var(--ink-2); }
+details.worked { margin: 0 0 1.1em; border: 1px solid var(--rule); border-radius: var(--radius-s); padding: 4px 14px; }
+details.worked > summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 4px 0; }
+details.worked[open] { padding-bottom: 8px; }
+details.worked .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+.cheat-math .katex { font-size: 1.02em; }
+.katex { font-size: 1.08em; }
+.demo-readout .katex { font-size: 1em; }
+@media (max-width: 640px) {
+  .formula { padding: 4px 8px; font-size: 0.9rem; }
+  .formula .katex-display > .katex, details.worked .katex-display > .katex { font-size: 0.92em; }
+  .formula .katex-display, details.worked .katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+  .vars dl { grid-template-columns: 1fr; gap: 0 0; }
+  .vars dd { margin-bottom: 4px; }
+}
 
 /* ---------- Flashcards ---------- */
 .fc-wrap { max-width: 720px; }

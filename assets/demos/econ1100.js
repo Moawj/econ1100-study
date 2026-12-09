@@ -11,6 +11,11 @@
   const r1 = v => Math.round(v * 10) / 10;
   const money = v => '$' + Math.round(v).toLocaleString('en-CA');
   const money2 = v => '$' + v.toFixed(2);
+  /* Text with \\( LaTeX \\) math, rendered by KaTeX through Study.md (falls back to plain text). */
+  const M = t => (window.Study && window.Study.md) ? window.Study.md(t) : t;
+  const say = (el, t) => { el.innerHTML = M(t); };
+  const num = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '{,}');   // 1800 -> 1{,}800 for LaTeX
+  const neg = v => v < 0 ? '(' + v + ')' : String(v);
 
   /* A plot frame: data box [x0,x1]×[y0,y1] mapped into the SVG. Returns helpers. */
   function frame(W, H, xr, yr, pad) {
@@ -100,11 +105,11 @@
       };
       b += bar(14, 'Base basket at base prices', base, 'var(--chart-muted)');
       b += bar(52, 'Same basket at this year\'s prices', now, 'var(--accent)');
-      b += txt(10, 120, 'CPI = ' + money(now) + ' / ' + money(base) + ' × 100 = ' + r2(idx), 'font-size="16" font-weight="700" fill="var(--accent)"');
+      b += txt(10, 120, 'CPI = ' + r2(idx), 'font-size="16" font-weight="700" fill="var(--accent)"');
       b += txt(10, 148, 'Wrong: putting this year\'s quantities (120 meat, 180 potatoes) in the numerator gives ' + r2(wrong), 'font-size="12" fill="var(--bad)"');
       ui.stage.innerHTML = svg(W, H, b, 'Fixed basket CPI calculation');
-      ui.readout.textContent = 'Basket cost now: 100 × $' + pm + ' + 200 × $' + pp + ' = ' + money(now) + '. Base cost: 100 × $10 + 200 × $2 = ' + money(base) +
-        '. CPI ≈ ' + Math.round(idx) + ', so the basket costs ' + r1(idx - 100) + '% ' + (idx >= 100 ? 'more' : 'less') + ' than in the base year. The quantities never change: that\'s why it ignores substitution.';
+      say(ui.readout, '\\(\\text{CPI} = \\dfrac{100 \\times ' + pm + ' + 200 \\times ' + pp + '}{100 \\times 10 + 200 \\times 2} \\times 100 = \\dfrac{' + num(now) + '}{' + num(base) + '} \\times 100 = ' + r2(idx) + '\\). ' +
+        'The basket costs ' + r1(Math.abs(idx - 100)) + '% ' + (idx >= 100 ? 'more' : 'less') + ' than in the base year. The quantities never change: that\'s why it ignores substitution.');
     }
     slider(ui.controls, 'Meat $/kg', 6, 18, pm, v => { pm = v; render(); }, v => '$' + v);
     slider(ui.controls, 'Potatoes $/kg', 1, 6, pp, v => { pp = v; render(); }, v => '$' + v);
@@ -129,8 +134,9 @@
       if (exact <= 70) b += f.dot(exact, 200, '', 'var(--accent)') + '<line x1="' + f.X(exact) + '" x2="' + f.X(exact) + '" y1="' + f.Y(200) + '" y2="' + f.Y(0) + '" stroke="var(--accent)" stroke-dasharray="3 4"/>';
       const at35 = 100 * Math.pow(1 + g / 100, 35);
       ui.stage.innerHTML = svg(W, H, b, 'Compound growth curve');
-      ui.readout.textContent = 'At ' + g + '% a year: rule of 70 → 70 / ' + g + ' = ' + r1(approx) + ' years to double; exact ln 2 / ln(1 + ' + r2(g / 100) + ') = ' + r1(exact) +
-        ' years. After 35 years income is ' + r1(at35 / 100) + ' times its starting level.';
+      const gd = String(+(g / 100).toFixed(4));
+      say(ui.readout, 'At ' + g + '% a year: rule of 70 gives \\(\\dfrac{70}{' + g + '} = ' + r1(approx) + '\\) years to double; exactly, \\(\\dfrac{\\ln 2}{\\ln(1 + ' + gd + ')} = ' + r1(exact) + '\\) years. ' +
+        'After 35 years income is \\((1 + ' + gd + ')^{35} = ' + r1(at35 / 100) + '\\) times its starting level.');
     }
     slider(ui.controls, 'Growth rate', 1, 20, g2, v => { g2 = v; render(); }, v => (v / 2) + '%');
     render();
@@ -140,7 +146,7 @@
      4. Loanable funds: deficits, saving and investment
      ===================================================================== */
   function loanable(root) {
-    const ui = shell(root, 'The loanable funds market', 'Supply: r = 1 + 0.05Q. Demand: r = 9 − 0.05Q (Q in $ billions). Pick a shock, then Step.');
+    const ui = shell(root, 'The loanable funds market', M('Supply: \\(r = 1 + 0.05Q\\). Demand: \\(r = 9 - 0.05Q\\) (\\(r\\) in %, \\(Q\\) in $ billions). Pick a shock, then Step.'));
     const SH = {
       deficit: { name: 'Budget deficit rises', sShift: -20, dShift: 0, why: 'A bigger deficit lowers public saving, so national saving (supply) shifts left by $20 billion.' },
       saving: { name: 'Households save more', sShift: 20, dShift: 0, why: 'More private saving shifts supply right by $20 billion.' },
@@ -181,7 +187,7 @@
      5. Per-worker production function and diminishing returns
      ===================================================================== */
   function prodfn(root) {
-    const ui = shell(root, 'Diminishing returns to capital', 'Output per hour = A × 30√(capital per hour). Step adds $25 of capital per hour each time.');
+    const ui = shell(root, 'Diminishing returns to capital', M('Illustrative function: \\(\\dfrac{Y}{L} = A \\times 30\\sqrt{\\dfrac{K}{L}}\\). Step adds $25 of capital per hour each time.'));
     let k = 0, tech = 'base';
     const KS = [25, 50, 75, 100, 125, 150];
     const y = (kk, A) => A * 30 * Math.sqrt(kk);
@@ -222,7 +228,7 @@
      6. The Keynesian cross and the multiplier
      ===================================================================== */
   function cross(root) {
-    const ui = shell(root, 'The Keynesian cross', 'Planned AE = autonomous spending + MPC × Y. Potential GDP is $1,000 billion. Move the sliders, or test a GDP level.');
+    const ui = shell(root, 'The Keynesian cross', M('\\(AE = A + MPC \\times Y\\), where \\(A\\) is autonomous spending. Potential GDP is $1,000 billion. Move the sliders, or test a GDP level.'));
     let mpc = 75, A = 250, test = 600;
     function render() {
       const m = mpc / 100, Y = A / (1 - m), W = 680, H = 320, f = frame(W, H, [0, 2000], [0, 2000], { L: 56, R: 150, T: 24, B: 36 });
@@ -237,10 +243,10 @@
       b += f.dot(test, ae, '', 'var(--bad)') + f.dot(test, test, '', 'var(--bad)');
       ui.stage.innerHTML = svg(W, H, b, 'Keynesian cross diagram');
       const gap = Y - 1000, inv = test - ae;
-      ui.readout.textContent = 'Multiplier = 1 / (1 − ' + r2(m) + ') = ' + r2(1 / (1 - m)) + '. Equilibrium Y = ' + A + ' / ' + r2(1 - m) + ' = $' + Math.round(Y) + ' billion' +
+      say(ui.readout, '\\(k = \\dfrac{1}{1 - ' + r2(m) + '} = ' + r2(1 / (1 - m)) + '\\). Equilibrium \\(Y = \\dfrac{' + A + '}{1 - ' + r2(m) + '} = ' + num(Y) + '\\) billion dollars' +
         (Math.abs(gap) < 0.5 ? ', exactly potential. ' : gap < 0 ? ', a recessionary gap of $' + Math.round(-gap) + ' billion. ' : ', an inflationary gap of $' + Math.round(gap) + ' billion. ') +
         'At Y = $' + test + ' billion, planned AE = $' + Math.round(ae) + ' billion, so ' +
-        (Math.abs(inv) < 0.5 ? 'inventories are as planned.' : inv < 0 ? 'AE > Y: inventories fall by $' + Math.round(-inv) + ' billion and firms raise output.' : 'AE < Y: inventories pile up by $' + Math.round(inv) + ' billion and firms cut output.');
+        (Math.abs(inv) < 0.5 ? 'inventories are as planned.' : inv < 0 ? '\\(AE > Y\\): inventories fall by $' + Math.round(-inv) + ' billion and firms raise output.' : '\\(AE < Y\\): inventories pile up by $' + Math.round(inv) + ' billion and firms cut output.'));
     }
     slider(ui.controls, 'MPC', 10, 16, mpc / 5, v => { mpc = v * 5; render(); }, v => String(v * 5 / 100));
     slider(ui.controls, 'Autonomous spending', 4, 16, A / 25, v => { A = v * 25; render(); }, v => '$' + v * 25 + 'b');
@@ -252,7 +258,7 @@
      7. AD–AS: short run and automatic adjustment
      ===================================================================== */
   function adas(root) {
-    const ui = shell(root, 'AD–AS: short run to long run', 'AD: P = 200 − Y + shift. SRAS: P = Y + shift. LRAS at potential Y* = 100. Pick a shock and Step.');
+    const ui = shell(root, 'AD–AS: short run to long run', M('AD: \\(P = 200 - Y + \\text{shift}\\). SRAS: \\(P = Y + \\text{shift}\\). LRAS at potential \\(Y^{*} = 100\\). Pick a shock and Step.'));
     const SH = {
       fall: { name: 'Fall in AD', d: -20, s1: 0, s2: -20 },
       rise: { name: 'Rise in AD', d: 20, s1: 0, s2: 20 },
@@ -320,12 +326,12 @@
       b += txt(16, 250, 'Gold = desired reserves kept; blue = the rest, lent out and redeposited at the next bank.', 'font-size="11" fill="var(--ink-2)"');
       ui.stage.innerHTML = svg(W, H, b, 'Deposits created at each bank');
       const c = cash !== 'none';
-      if (k === 0) ui.readout.textContent = 'Desired reserve ratio ' + rr + '%. Simple deposit multiplier = 1 / ' + r2(rr / 100) + ' = ' + r2(100 / rr) + ', so the most deposits can grow is ' + money(10000 * 100 / rr) + '. Press Step.';
+      if (k === 0) say(ui.readout, 'Desired reserve ratio ' + rr + '%. Simple deposit multiplier \\(= \\dfrac{1}{' + r2(rr / 100) + '} = ' + r2(100 / rr) + '\\), so the most deposits can grow is \\(' + r2(100 / rr) + ' \\times 10{,}000 = ' + num(10000 * 100 / rr) + '\\) dollars. Press Step.');
       else {
         const o = R.out[k - 1];
-        ui.readout.textContent = 'Bank ' + k + ' receives ' + money(o.dep) + ', keeps ' + money(o.keep) + ' (' + rr + '%) and lends ' + money(o.loan) + '. ' +
+        say(ui.readout, 'Bank ' + k + ' receives ' + money(o.dep) + ', keeps ' + money(o.keep) + ' (' + rr + '%) and lends ' + money(o.loan) + '. ' +
           (c ? 'Borrowers hold 10% of each loan as cash, so only ' + money(o.loan * 0.9) + ' is redeposited. ' : '') +
-          'Total so far ' + money(tot) + (c ? '; with the cash leak the total heads for ' + money(R.limit) + ', not ' + money(10000 * 100 / rr) + '.' : '; it approaches ' + money(R.limit) + ' = 10,000 / ' + r2(rr / 100) + '.');
+          'Total so far ' + money(tot) + (c ? '; with the cash leak the total heads for ' + money(R.limit) + ', not ' + money(10000 * 100 / rr) + '.' : '; it approaches \\(\\dfrac{10{,}000}{' + r2(rr / 100) + '} = ' + num(R.limit) + '\\) dollars.'));
       }
     }
     function step() { if (k >= N) return false; k++; render(); return k < N; }
@@ -339,7 +345,7 @@
      9. The Taylor rule
      ===================================================================== */
   function taylor(root) {
-    const ui = shell(root, 'The Taylor rule', 'Target rate = r* + inflation + ½(inflation − target) + ½(output gap). Starts at Set 4 Q39\'s numbers.');
+    const ui = shell(root, 'The Taylor rule', M('\\(i = r^{*} + \\pi + \\dfrac{1}{2}(\\pi - \\pi^{*}) + \\dfrac{1}{2}(\\text{output gap \\%})\\), all in percent. Starts at Set 4 Q39\'s numbers.'));
     let rs = 0, inf = 9, tgt = 2, gap = 1;
     function render() {
       const parts = [['r*', rs, 'var(--chart-muted)'], ['inflation', inf, 'var(--t0)'], ['½ inflation gap', 0.5 * (inf - tgt), 'var(--t1)'], ['½ output gap', 0.5 * gap, 'var(--t2)']];
@@ -354,9 +360,9 @@
       });
       b += txt(x0, 150, 'Target overnight rate = ' + r2(total) + '%', 'font-size="17" font-weight="700" fill="var(--accent)"');
       ui.stage.innerHTML = svg(W, H, b, 'Taylor rule components');
-      ui.readout.textContent = rs + ' + ' + inf + ' + ½(' + inf + ' − ' + tgt + ') + ½(' + gap + ') = ' + r2(total) + '%. ' +
+      say(ui.readout, '\\(i = ' + rs + ' + ' + inf + ' + \\dfrac{1}{2}(' + inf + ' - ' + tgt + ') + \\dfrac{1}{2}' + (gap < 0 ? '(' + gap + ')' : '(' + gap + ')') + ' = ' + r2(total) + '\\%\\). ' +
         (inf > tgt ? 'Inflation above target pushes the rate up. ' : inf < tgt ? 'Inflation below target pulls the rate down. ' : 'Inflation is on target. ') +
-        (gap > 0 ? 'Output above potential pushes it up.' : gap < 0 ? 'Output below potential pulls it down.' : 'Output is at potential.');
+        (gap > 0 ? 'Output above potential pushes it up.' : gap < 0 ? 'Output below potential pulls it down.' : 'Output is at potential.'));
     }
     slider(ui.controls, 'r*', 0, 4, rs, v => { rs = v; render(); }, v => v + '%');
     slider(ui.controls, 'Inflation', 0, 12, inf, v => { inf = v; render(); }, v => v + '%');
@@ -369,7 +375,7 @@
      10. Phillips curves and expectations
      ===================================================================== */
   function phillips(root) {
-    const ui = shell(root, 'Phillips curves and expectations', 'Natural rate u* = 5%, inflation starts at 2%. SRPC: inflation = expected inflation − (u − 5); SRPC₁ has expected inflation 2%, SRPC₂ 4%.');
+    const ui = shell(root, 'Phillips curves and expectations', M('Natural rate \\(u^{*} = 5\\%\\), inflation starts at 2%. SRPC: \\(\\pi = \\pi^{e} - (u - 5)\\); SRPC₁ has \\(\\pi^{e} = 2\\%\\), SRPC₂ has 4%.'));
     let mode = 'adaptive', k = 0;
     function render() {
       const W = 680, H = 300, f = frame(W, H, [1, 9], [0, 8], { L: 50, R: 100, T: 24, B: 36 });

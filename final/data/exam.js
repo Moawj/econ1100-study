@@ -30,7 +30,7 @@
 
     { id: 'x7', topic: 'gdp', kind: 'calc', q: 'In 2025 an economy produced 100 kg of apples at $3 and 50 shirts at $20. In the 2020 base year, apples cost $2 and shirts $25. Real GDP in 2025 (2020 prices) is ___ and the deflator is ___.',
       options: ['$1,450; 89.7', '$1,300; 111.5', '$1,450; 111.5', '$1,300; 89.7'], answer: 0,
-      why: 'Nominal = 100×3 + 50×20 = 1,300. Real = 100×2 + 50×25 = 1,450. Deflator = 1,300/1,450 × 100 = 89.7 (LO 4.3, Set 1 Q7–Q8).' },
+      why: 'Nominal \\(= 100 \\times 3 + 50 \\times 20 = 1{,}300\\). Real \\(= 100 \\times 2 + 50 \\times 25 = 1{,}450\\). \\(\\text{Deflator} = \\dfrac{1{,}300}{1{,}450} \\times 100 = 89.7\\) (LO 4.3, Set 1 Q7–Q8).' },
 
     { id: 'x9', topic: 'gdp', kind: 'calc', q: 'GDP is $2,000 billion, Canadians earn $60 billion from abroad, foreigners earn $90 billion in Canada, and depreciation is $250 billion. NNI is ___.',
       options: ['$1,720 billion', '$1,780 billion', '$1,970 billion', '$2,030 billion'], answer: 0,
@@ -38,11 +38,11 @@
 
     { id: 'x11', topic: 'unemp', kind: 'calc', q: 'A country has 30 million working-age people, 18 million employed and 1.5 million unemployed. The government starts counting 0.5 million full-time soldiers as employed and as part of the working-age population. The unemployment rate goes from ___.',
       options: ['7.69% to 7.50%', '7.69% to 7.69%', '7.69% to 10.0%', '5.00% to 4.92%'], answer: 0,
-      why: 'Before: 1.5/19.5 = 7.69%. After: LF = 20, so 1.5/20 = 7.50%. Adding employed people to the denominator lowers u (LO 5.1, Set 1 Q41).' },
+      why: 'Before: \\(\\dfrac{1.5}{19.5} \\times 100 = 7.69\\%\\). After: \\(LF = 20\\), so \\(\\dfrac{1.5}{20} \\times 100 = 7.50\\%\\). Adding employed people to the denominator lowers \\(u\\) (LO 5.1, Set 1 Q41).' },
 
     { id: 'x12', topic: 'unemp', kind: 'concept', q: 'In that same change (0.5 million soldiers added as employed to both the labour force and the working-age population), the participation rate ___.',
       options: ['rises, since it was below 100% to begin with', 'falls, since the population grows', 'stays the same, since both parts grow equally', 'cannot change, since soldiers aren\'t workers'], answer: 0,
-      why: 'Before: 19.5/30 = 65%. After: 20/30.5 = 65.6%. Adding the same number to top and bottom of a fraction below 1 raises it (LO 5.1).' },
+      why: 'Before: \\(\\dfrac{19.5}{30} \\times 100 = 65\\%\\). After: \\(\\dfrac{20}{30.5} \\times 100 = 65.6\\%\\). Adding the same number to the top and bottom of a fraction below 1 raises it (LO 5.1).' },
 
     { id: 'x13', topic: 'unemp', kind: 'concept', q: 'A ski instructor is out of work every summer. A coal miner is laid off because coal demand has permanently fallen. A carpenter loses work during a recession. Their unemployment types are ___.',
       options: ['seasonal, structural, cyclical', 'frictional, structural, cyclical', 'seasonal, cyclical, structural', 'frictional, seasonal, cyclical'], answer: 0,
@@ -50,19 +50,19 @@
 
     { id: 'x15', topic: 'infl', kind: 'calc', q: 'A basket is 50 movie tickets and 100 litres of milk. Base-year prices are $10 and $2; this year they are $12 and $2.50. This year, people bought 40 tickets and 120 litres. The fixed-basket CPI is ___.',
       options: ['121.4', '111.4', '82.4', '125.0'], answer: 0,
-      why: 'Base basket at base prices: 50×10 + 100×2 = 700. Same basket now: 50×12 + 100×2.5 = 850. CPI = 850/700 × 100 = 121.4. Putting this year\'s quantities in the numerator (780/700) gives 111.4; 82.4 inverts the ratio; 125 is milk\'s price change alone (LO 5.4, Set 1 Q39).' },
+      why: 'Base basket at base prices: \\(50 \\times 10 + 100 \\times 2 = 700\\). Same basket now: \\(50 \\times 12 + 100 \\times 2.5 = 850\\). \\(\\text{CPI} = \\dfrac{850}{700} \\times 100 = 121.4\\). Putting this year\'s quantities in the numerator \\(\\left(\\dfrac{780}{700} \\times 100\\right)\\) gives 111.4; 82.4 inverts the ratio; 125 is milk\'s price change alone (LO 5.4, Set 1 Q39).' },
 
     { id: 'x16', topic: 'infl', kind: 'calc', q: 'The CPI was 121.7 in 2015 and 122.8 in 2016. Inflation in 2016 was about ___.',
       options: ['0.9%', '1.1%', '22.8%', '0.09%'], answer: 0,
-      why: '(122.8 − 121.7)/121.7 × 100 = 0.90%. 1.1 is the change in points; 22.8% compares with the base year (LO 5.4, Set 1 Q35).' },
+      why: '\\(\\dfrac{122.8 - 121.7}{121.7} \\times 100 = 0.90\\%\\). 1.1 is the change in points; 22.8% compares with the base year (LO 5.4, Set 1 Q35).' },
 
     { id: 'x17', topic: 'infl', kind: 'calc', q: 'Tuition was $3,000 in 1990, when the CPI was 78.4. Today the CPI is 156.8 and tuition is $7,500. In 1990 dollars, today\'s tuition is ___.',
       options: ['$3,750', '$6,000', '$15,000', '$1,500'], answer: 0,
-      why: 'Convert today\'s amount to 1990 dollars: 7,500 × 78.4/156.8 = 3,750. Real tuition rose 25% (3,000 → 3,750). $6,000 is 1990 tuition in today\'s dollars (LO 5.5, Set 1 Q40).' },
+      why: 'Convert today\'s amount to 1990 dollars: \\(7{,}500 \\times \\dfrac{78.4}{156.8} = 3{,}750\\). Real tuition rose 25% (3,000 → 3,750). $6,000 is 1990 tuition in today\'s dollars (LO 5.5, Set 1 Q40).' },
 
     { id: 'x18', topic: 'infl', kind: 'calc', q: 'A worker\'s wage rose from $25.11 to $25.48 while the CPI rose from 126.6 to 128.1. The real wage grew by about ___.',
       options: ['0.3%', '1.5%', '1.2%', '−0.3%'], answer: 0,
-      why: 'Real wages: 25.11/1.266 = 19.83, 25.48/1.281 = 19.89; growth ≈ 0.29%. Nominal growth was 1.5% and inflation 1.2% (LO 5.5, Set 1 Q42).' },
+      why: 'Real wages: \\(\\dfrac{25.11 \\times 100}{126.6} = 19.834\\) and \\(\\dfrac{25.48 \\times 100}{128.1} = 19.891\\); growth \\(= \\left(\\dfrac{19.891}{19.834} - 1\\right) \\times 100 \\approx 0.29\\%\\). Nominal growth was 1.5% and inflation 1.2% (LO 5.5, Set 1 Q42).' },
 
     { id: 'x19', topic: 'infl', kind: 'concept', q: 'A union signs a three-year contract with fixed 2% annual raises, expecting 2% inflation. Inflation turns out to be 5% each year. As a result, ___.',
       options: ['real wages fall and the employer gains', 'real wages rise and workers gain', 'nothing changes, since the contract was agreed', 'the employer loses because prices rose'], answer: 0,
@@ -74,11 +74,11 @@
 
     { id: 'x21', topic: 'saving', kind: 'calc', q: 'Real GDP per person doubles in 28 years. By the rule of 70, its growth rate is about ___.',
       options: ['2.5% a year', '3.6% a year', '0.4% a year', '25% a year'], answer: 0,
-      why: 'g ≈ 70 / doubling time = 70/28 = 2.5% (LO 7.1, Set 2 Q20).' },
+      why: '\\(g \\approx \\dfrac{70}{\\text{doubling time}} = \\dfrac{70}{28} = 2.5\\%\\) (LO 7.1, Set 2 Q20).' },
 
     { id: 'x22', topic: 'saving', kind: 'calc', q: 'Real GDP was $1,000 billion in 2018 and $1,061 billion in 2020. The average annual growth rate is about ___.',
       options: ['3.0%', '6.1%', '2.0%', '1.5%'], answer: 0,
-      why: '(1,061/1,000)^(1/2) − 1 = 1.061^0.5 − 1 ≈ 3.0%. 2018 → 2020 is 2 intervals; 6.1% is the cumulative change; 2.0% and 1.5% split it over 3 or 4 years instead of 2 (LO 6.1, Set 2 Q26).' },
+      why: '\\(\\left[\\left(\\dfrac{1{,}061}{1{,}000}\\right)^{\\frac{1}{2}} - 1\\right] \\times 100 = \\left(1.061^{\\frac{1}{2}} - 1\\right) \\times 100 = 3.0\\%\\). 2018 → 2020 is 2 intervals; 6.1% is the cumulative change; 2.0% and 1.5% split it over 3 or 4 years instead of 2 (LO 6.1, Set 2 Q26).' },
 
     { id: 'x23', topic: 'saving', kind: 'calc', q: 'Y = $2,000 billion, C = $1,300 billion, T = $400 billion, TR = $150 billion and G = $350 billion. Private saving is ___ and public saving is ___.',
       options: ['$450 billion; −$100 billion', '$300 billion; $50 billion', '$450 billion; $50 billion', '$700 billion; −$100 billion'], answer: 0,
@@ -127,11 +127,11 @@
 
     { id: 'x38', topic: 'ae', kind: 'calc', q: 'Autonomous spending is $300 billion and the MPC is 0.6. Equilibrium real GDP in the simple Keynesian model is ___.',
       options: ['$750 billion', '$500 billion', '$180 billion', '$1,200 billion'], answer: 0,
-      why: 'Y = A/(1 − MPC) = 300/0.4 = 750. Dividing by the MPC gives 500 (LO 8.3).' },
+      why: '\\(Y = \\dfrac{A}{1 - MPC} = \\dfrac{300}{0.4} = 750\\). Dividing by the MPC gives 500 (LO 8.3).' },
 
     { id: 'x39', topic: 'ae', kind: 'calc', q: 'With MPC = 0.9, government purchases rise by $2 billion. In the simple model, equilibrium GDP rises by ___. With MPC = 0.5 it would rise by ___.',
       options: ['$20 billion; $4 billion', '$1.8 billion; $1 billion', '$20 billion; $2 billion', '$18 billion; $4 billion'], answer: 0,
-      why: 'Multipliers: 1/0.1 = 10 and 1/0.5 = 2. ΔY = 10 × 2 = 20 and 2 × 2 = 4. A higher MPC means a bigger multiplier (LO 8.4, Set 3 Q19).' },
+      why: 'Multipliers: \\(\\dfrac{1}{1 - 0.9} = 10\\) and \\(\\dfrac{1}{1 - 0.5} = 2\\). \\(\\Delta Y = 10 \\times 2 = 20\\) and \\(2 \\times 2 = 4\\). A higher MPC means a bigger multiplier (LO 8.4, Set 3 Q19).' },
 
     { id: 'x40', topic: 'ae', kind: 'graph', q: 'From the chart, at real GDP of $1,000 billion, planned AE is ___ and firms will ___ output.',
       chart: { type: 'line', title: 'Keynesian cross', note: '$ billions', x: ['0', '200', '400', '600', '800', '1000'], xLabel: 'real GDP', yLabel: 'planned AE', yMax: 1200, series: [{ name: '45° line', style: 'reference', values: [0, 200, 400, 600, 800, 1000] }, { name: 'AE', style: 'accent', values: [300, 420, 540, 660, 780, 900], labels: 'above' }] },
@@ -153,7 +153,7 @@
     { id: 'x50', topic: 'adas', kind: 'graph', q: 'From the chart, in which year was the recessionary gap largest as a percentage of potential GDP?',
       chart: { type: 'line', title: 'Actual vs potential real GDP', note: 'Hypothetical economy, $ billions', x: ['2020', '2021', '2022', '2023'], xLabel: 'year', yLabel: '$ billions', yMax: 1200, series: [{ name: 'potential', style: 'reference', values: [1000, 1020, 1040, 1060] }, { name: 'actual', style: 'accent', values: [960, 990, 1020, 1060], labels: 'below' }] },
       options: ['2020', '2021', '2022', '2023'], answer: 0,
-      why: 'Gaps: 2020 −40/1,000 = −4%; 2021 −30/1,020 = −2.9%; 2022 −20/1,040 = −1.9%; 2023 0. GDP rose each year as the gap closed (LO 9.3).' },
+      why: 'Gaps: 2020 \\(\\dfrac{-40}{1{,}000} \\times 100 = -4\\%\\); 2021 \\(\\dfrac{-30}{1{,}020} \\times 100 = -2.9\\%\\); 2022 \\(\\dfrac{-20}{1{,}040} \\times 100 = -1.9\\%\\); 2023 0. GDP rose each year as the gap closed (LO 9.3).' },
 
     { id: 'x51', topic: 'money', kind: 'concept', q: 'A loan contract states that $10,000 must be repaid in five years. Money is serving as a ___.',
       options: ['standard of deferred payment', 'medium of exchange', 'unit of account only', 'source of liquidity'], answer: 0,
@@ -165,7 +165,7 @@
 
     { id: 'x54', topic: 'money', kind: 'calc', q: 'The desired reserve ratio is 12.5%. The Bank of Canada adds $40 million of reserves to the banking system. In the simple model, deposits can rise by at most ___.',
       options: ['$320 million', '$35 million', '$5 million', '$45 million'], answer: 0,
-      why: 'Multiplier = 1/0.125 = 8; 8 × 40 = $320 million. It\'s an upper bound: cash holdings and extra reserves make it smaller (LO 10.3, Set 4 Q13).' },
+      why: '\\(\\text{Multiplier} = \\dfrac{1}{0.125} = 8\\); \\(8 \\times 40 = 320\\) million dollars. It\'s an upper bound: cash holdings and extra reserves make it smaller (LO 10.3, Set 4 Q13).' },
 
     { id: 'x55', topic: 'money', kind: 'concept', q: 'Which event makes a bank insolvent rather than just illiquid?',
       options: ['Loan losses push its assets below its liabilities', 'Depositors withdraw cash faster than usual', 'Its reserves fall below its desired ratio', 'It must borrow overnight from another bank'], answer: 0,
@@ -195,9 +195,9 @@
       options: ['demand rose, but not which tool caused it', 'the Bank bought bonds in open market operations', 'the Bank lent directly to banks', 'the government cut taxes'], answer: 0,
       why: 'Any expansionary action shifts AD right; the figure alone doesn\'t identify the instrument (LO 11.3, Set 4 Q41).' },
 
-    { id: 'x64', topic: 'monpol', kind: 'calc', q: 'Use target = r* + inflation + ½(inflation − target) + ½(output gap). r* = 2%, inflation 1%, target 2%, output gap −4%. The rule\'s rate is ___.',
+    { id: 'x64', topic: 'monpol', kind: 'calc', q: 'Use \\(i = r^{*} + \\pi + \\dfrac{1}{2}(\\pi - \\pi^{*}) + \\dfrac{1}{2}(\\text{output gap \\%})\\) with \\(r^{*} = 2\\%\\), inflation \\(\\pi = 1\\%\\), target \\(\\pi^{*} = 2\\%\\) and an output gap of −4%. The rule\'s rate is ___.',
       options: ['0.5%', '4.5%', '−0.5%', '1.5%'], answer: 0,
-      why: '2 + 1 + ½(−1) + ½(−4) = 3 − 0.5 − 2 = 0.5%. Low inflation and a negative gap both pull the rate down (LO 11.5, Set 4 Q39).' },
+      why: '\\(2 + 1 + \\dfrac{1}{2}(1 - 2) + \\dfrac{1}{2}(-4) = 3 - 0.5 - 2 = 0.5\\%\\). Low inflation and a negative gap both pull the rate down (LO 11.5, Set 4 Q39).' },
 
     { id: 'x66', topic: 'fiscal', kind: 'concept', q: 'Which is a macroeconomic goal of fiscal policy?',
       options: ['Reducing the size of a recessionary gap', 'Lowering the price of one company\'s product', 'Raising one industry\'s market share', 'Setting the Bank of Canada\'s policy rate'], answer: 0,
@@ -209,7 +209,7 @@
 
     { id: 'x69', topic: 'fiscal', kind: 'calc', q: 'The MPC is 0.8. The government cuts taxes by $10 billion. In the simple model, equilibrium real GDP rises by ___.',
       options: ['$40 billion', '$50 billion', '$8 billion', '$10 billion'], answer: 0,
-      why: 'Tax multiplier = −0.8/0.2 = −4; ΔT = −10, so ΔY = +40. The purchases multiplier (5) would give 50 (LO 12.4, Set 5 Q7).' },
+      why: '\\(k_{T} = \\dfrac{-0.8}{1 - 0.8} = -4\\); \\(\\Delta T = -10\\), so \\(\\Delta Y = -4 \\times (-10) = +40\\). The purchases multiplier (5) would give 50 (LO 12.4, Set 5 Q7).' },
 
     { id: 'x70', topic: 'fiscal', kind: 'calc', q: 'A planned $40 billion stimulus would close a recessionary gap, but crowding out cuts private investment and net exports by $10 billion. The net increase in AE is ___.',
       options: ['$30 billion, leaving part of the gap', '$40 billion, closing the gap', '$50 billion, overshooting the gap', '$10 billion, leaving most of the gap'], answer: 0,
@@ -286,7 +286,7 @@
       why: 'Trade balance 856 − 1,108 = −252; services +69; investment income +77; transfers −60. Total −252 + 69 + 77 − 60 = −166. −252 is the trade balance alone (LO 14.1, Ch 14 Q5).' },
     { id: 'x98', topic: 'open', kind: 'calc', q: 'At $1.35 Canadian per euro, a Canadian tourist exchanges $275. She receives about ___.',
       options: ['€203.70', '€371.25', '€275.00', '€135.00'], answer: 0,
-      why: '275 / 1.35 = €203.70. Multiplying by 1.35 (€371.25) treats the rate as euros per dollar (LO 14.2, Ch 14 Q10).' },
+      why: '\\(\\dfrac{275}{1.35} = 203.70\\) euros. Multiplying by 1.35 (€371.25) treats the rate as euros per dollar (LO 14.2, Ch 14 Q10).' },
     { id: 'x99', topic: 'open', kind: 'concept', q: 'From May 2010 to December 2015 the exchange rate went from $1.34 to $1.45 Canadian per euro. For Canadian firms exporting to Europe, this was ___.',
       options: ['good news: their goods became cheaper in euros', 'bad news: their goods became dearer in euros', 'good news: European inputs became cheaper', 'no news: exchange rates don\'t affect exports'], answer: 0,
       why: 'The euro appreciated against the dollar, so a Canadian good with a fixed dollar price costs fewer euros, and European buyers purchase more (LO 14.2, Ch 14 Q4).' },
@@ -316,7 +316,7 @@
         lines: [{ pts: [[0, 0], [1200, 1200]], label: '45°', style: 'ref', dash: true }, { pts: [[0, 300], [1200, 1020]], label: 'AE' }, { pts: [[1000, 0], [1000, 1150]], label: 'potential', style: 't2', dash: true, dx: -30, dy: -6 }],
         points: [{ x: 750, y: 750, guide: true }] },
       options: ['$100 billion', '$250 billion', '$625 billion', '$150 billion'], answer: 0,
-      why: 'Equilibrium is 300/0.4 = 750, a gap of 250. Multiplier = 1/(1 − 0.6) = 2.5, so autonomous spending must rise 250/2.5 = $100 billion. $250 billion forgets the multiplier (LO 8.3–8.4, Set 3 Q19).' },
+      why: 'Equilibrium is \\(\\dfrac{300}{1 - 0.6} = 750\\), a gap of 250. \\(\\text{Multiplier} = \\dfrac{1}{1 - 0.6} = 2.5\\), so autonomous spending must rise \\(\\dfrac{250}{2.5} = 100\\) billion dollars. $250 billion forgets the multiplier (LO 8.3–8.4, Set 3 Q19).' },
     { id: 'x89', topic: 'adas', kind: 'graph', q: 'After AD falls to AD₂, the economy is at B. With no policy, in the long run real GDP and the price level will be ___.',
       chart: { type: 'diagram', title: 'A fall in aggregate demand', xLabel: 'Real GDP ($ trillions)', yLabel: 'Price level', x: [2, 10], y: [2, 10], xTicks: [[5, '1.9'], [6, '2.0']], yTicks: [[6, '110'], [5, '105'], [4, '100']],
         lines: [{ pts: [[6, 2], [6, 10]], label: 'LRAS', style: 'ink' }, { pts: [[3, 9], [9, 3]], label: 'AD₁' }, { pts: [[2, 8], [8, 2]], label: 'AD₂', dash: true },

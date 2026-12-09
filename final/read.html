@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
 </head>
 <body data-page="read">
   <header id="site-header"></header>
@@ -78,10 +79,13 @@
 
 <h3>Graphs and formulas you'll need</h3>
 <ul>
-<li><strong>Slope</strong> = rise / run = Δ(vertical) / Δ(horizontal). The MPC is the slope of the consumption function; the slope of the 45° line is 1.</li>
+<li><strong>Slope</strong>: the MPC is the slope of the consumption function; the slope of the 45° line is 1.</li>
 <li>A change in the variable on an axis is a <strong>movement along</strong> a curve; a change in anything else is a <strong>shift</strong> of the curve. This distinction is tested in every graph chapter.</li>
-<li><strong>Percentage change</strong> = (new − old) / old × 100. A change in <em>index points</em> is not a percentage change.</li>
+<li><strong>Percentage change</strong>: a change in <em>index points</em> is not a percentage change.</li>
 </ul>
+<div class="formula">\[\text{Percentage change (\%)} = \frac{\text{new} - \text{old}}{\text{old}} \times 100\]\[\text{Slope} = \frac{\text{rise}}{\text{run}} = \frac{\Delta(\text{vertical variable})}{\Delta(\text{horizontal variable})}\]</div>
+<div class="vars"><dl><dt>\(\text{old}\)</dt><dd>the starting (earlier) value</dd><dt>\(\text{new}\)</dt><dd>the ending value</dd></dl><p>A percentage change is in percent; the difference between two percentages is in <em>percentage points</em> (5% → 7% is +2 percentage points, a 40% increase).</p></div>
+<details class="worked"><summary>Worked example</summary><p>A price index rises from 150 to 165. On a line, consumption rises by 300 when income rises by 400.</p>\[\frac{165 - 150}{150} \times 100 = 10\%\]\[\text{Slope} = \frac{300}{400} = 0.75\]<p>A <strong>10%</strong> increase (15 is the change in points); slope <strong>0.75</strong>.</p></details>
 </section>
 
 <!-- ================= PPF (Ch 2) ================= -->
@@ -104,6 +108,9 @@
 <h3>Opportunity cost and the bowed-out shape</h3>
 <p>The <strong>opportunity cost</strong> of an activity is the highest-valued alternative given up to do it. On a PPF, the opportunity cost of more X is the Y you give up.</p>
 <p>Typical PPFs <strong>bow outward</strong> because of <strong>increasing marginal opportunity cost</strong>: as more resources move into making X, the ones moved are less and less suited to it, so each extra unit of X costs more Y. The payoff from shifting still more resources into an activity keeps falling.</p>
+<div class="formula">\[\text{Cost per unit of } X = \frac{\text{units of } Y \text{ given up}}{\text{units of } X \text{ gained}}\]</div>
+<div class="vars"><dl><dt>\(X, Y\)</dt><dd>the two goods on the PPF axes</dd></dl><p>Measured in units of the other good. Read the two quantities from points on the same PPF.</p></div>
+<details class="worked"><summary>Worked example</summary><p>From C (6, 8) to D (9, 4.36) in the figure below.</p>\[\frac{8 - 4.36}{9 - 6} = \frac{3.64}{3} = 1.21\]<p>Each extra unit of X costs about <strong>1.21 units of Y</strong> (3.64 units of Y for the 3 units).</p></details>
 <div class="fig" data-fig="ppfcost"></div>
 <p>Reading the figure: moving from A to B (0 → 3 units of X) costs 10 − 9.54 = 0.46 units of Y. B to C costs 9.54 − 8 = 1.54. C to D costs 8 − 4.36 = 3.64. Same 3 units of X each time, rising cost each time. A straight-line PPF would mean a constant opportunity cost.</p>
 
@@ -157,6 +164,9 @@
 <li>Price <strong>above</strong> equilibrium: Qs &gt; Qd, a <strong>surplus</strong>. Sellers cut prices, so the price <strong>falls</strong>.</li>
 <li>Price <strong>below</strong> equilibrium: Qd &gt; Qs, a <strong>shortage</strong>. Buyers bid prices up, so the price <strong>rises</strong>.</li>
 </ul>
+<div class="formula">\[Q_{d}(P) = Q_{s}(P) \quad \text{at the equilibrium price } P^{*}\]</div>
+<div class="vars"><dl><dt>\(Q_{d}(P)\)</dt><dd>quantity demanded at price \(P\)</dd><dt>\(Q_{s}(P)\)</dt><dd>quantity supplied at price \(P\)</dd></dl><p>Set the two equal, solve for \(P^{*}\), then substitute back to get \(Q^{*}\). Above \(P^{*}\): \(Q_s > Q_d\) (surplus). Below: \(Q_d > Q_s\) (shortage).</p></div>
+<details class="worked"><summary>Worked example</summary><p>\(Q_d = 100 - 2P\) and \(Q_s = 20 + 2P\).</p>\[100 - 2P = 20 + 2P \;\Rightarrow\; 4P = 80 \;\Rightarrow\; P^{*} = 20\]\[Q^{*} = 100 - 2(20) = 60\]\[\text{Check: } Q_{s} = 20 + 2(20) = 60\]<p>Equilibrium price <strong>$20</strong>, quantity <strong>60</strong>.</p></details>
 <div class="fig" data-fig="equil"></div>
 
 <h3>When the curves shift</h3>
@@ -195,7 +205,9 @@
 <div class="callout"><p><strong>Trap.</strong> "New to the buyer" doesn't mean newly produced. Cabinets built into a newly constructed house are part of the house's value; a newly produced replacement cabinet bought for an existing house is a final good.</p></div>
 
 <h3>Expenditure approach</h3>
-<div class="formula">Y = C + I + G + NX,   NX = X − M</div>
+<div class="formula">\[Y = C + I + G + NX, \qquad NX = X - M\]</div>
+<div class="vars"><dl><dt>\(Y\)</dt><dd>GDP (dollars per period)</dd><dt>\(C\)</dt><dd>consumption spending</dd><dt>\(I\)</dt><dd>investment: business fixed investment + residential investment + change in inventories</dd><dt>\(G\)</dt><dd>government purchases of goods and services (not transfer payments)</dd><dt>\(NX\)</dt><dd>net exports</dd><dt>\(X\)</dt><dd>exports</dd><dt>\(M\)</dt><dd>imports</dd></dl><p>All terms in the same dollars and the same period. Transfer payments and purchases of stocks or bonds are not in any term.</p></div>
+<details class="worked"><summary>Worked example</summary><p>C = $600 billion, I = $180 billion, G = $220 billion, X = $250 billion, M = $270 billion; transfer payments of $90 billion are left out.</p>\[NX = X - M = 250 - 270 = -20\]\[Y = C + I + G + NX\]\[= 600 + 180 + 220 + (-20) = 980\]<p>GDP = <strong>$980 billion</strong>.</p></details>
 <div class="table-wrap"><table>
 <thead><tr><th>Component</th><th>Includes</th><th>Does not include</th></tr></thead>
 <tbody>
@@ -207,11 +219,15 @@
 <p>Imports are subtracted because C, I and G include spending on foreign-made goods that isn't Canadian production.</p>
 
 <h3>Investment and inventories</h3>
-<div class="formula">I = business fixed investment + residential investment + Δinventories<br>Δinventories = ending inventories − beginning inventories</div>
+<div class="formula">\[I = BFI + RI + \Delta\text{inventories}\]\[\Delta\text{inventories} = \text{inventories}_{\text{end}} - \text{inventories}_{\text{start}}\]</div>
+<div class="vars"><dl><dt>\(BFI\)</dt><dd>business fixed investment: new machinery, equipment, buildings and software bought by firms</dd><dt>\(RI\)</dt><dd>residential investment: newly built houses and apartments</dd><dt>\(\Delta\text{inventories}\)</dt><dd>change in the value of inventories during the period (can be negative)</dd></dl><p>Dollars per period. Only newly produced capital counts; buying existing assets or financial securities does not.</p></div>
+<details class="worked"><summary>Worked example</summary><p>A firm buys $20,000 of new equipment and $2,000 of other new capital; its inventories rise from $400,000 to $900,000; it also buys $600,000 of shares (excluded).</p>\[\Delta\text{inventories} = 900{,}000 - 400{,}000 = 500{,}000\]\[I = 20{,}000 + 2{,}000 + 500{,}000 = 522{,}000\]<p>Investment = <strong>$522,000</strong> (Set 1 Q21).</p></details>
 <p>Set 1 Q21: a firm buys $20,000 of new equipment, $2,000 of other new capital, and inventories rise from $400,000 to $900,000; it also buys $600,000 of stock. I = 20,000 + 2,000 + (900,000 − 400,000) = <strong>$522,000</strong>. The stock purchase is excluded, and only the <em>change</em> in inventories counts. An unsold car built this year adds to inventory investment; selling down inventories is negative inventory investment.</p>
 
 <h3>Value added</h3>
-<div class="formula">Value added = value of a firm's output − cost of intermediate goods it bought<br>Σ value added over all stages = value of the final good</div>
+<div class="formula">\[VA_{i} = \text{sales}_{i} - \text{intermediate purchases}_{i}\]\[\sum_{i} VA_{i} = \text{price of the final good}\]</div>
+<div class="vars"><dl><dt>\(VA_{i}\)</dt><dd>value added by firm (stage) \(i\), in dollars</dd><dt>\(\sum_{i}\)</dt><dd>sum over every stage of production</dd></dl><p>Assumes every stage and input is included. GDP counts the sum of value added, never the sum of all sales.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Steel mill sells steel for $10,000; the car maker sells the car to a dealer for $18,000; the dealer sells it for $25,000.</p>\[VA_{\text{mill}} = 10{,}000 - 0 = 10{,}000\]\[VA_{\text{maker}} = 18{,}000 - 10{,}000 = 8{,}000\]\[VA_{\text{dealer}} = 25{,}000 - 18{,}000 = 7{,}000\]\[\sum VA = 10{,}000 + 8{,}000 + 7{,}000 = 25{,}000\]<p>Total value added = <strong>$25,000</strong>, the final price (Set 1 Q12).</p></details>
 <div class="table-wrap"><table>
 <thead><tr><th>Stage (Set 1 Q12)</th><th>Sells for</th><th>Pays for inputs</th><th>Value added</th></tr></thead>
 <tbody>
@@ -224,7 +240,9 @@
 <div class="demo" data-demo="valueadded"></div>
 
 <h3>Nominal GDP from a table</h3>
-<div class="formula">Nominal GDP = Σ (current price × current quantity)</div>
+<div class="formula">\[\text{Nominal GDP}_{t} = \sum_{i} P_{i,t} \times Q_{i,t}\]\[\text{Real GDP}_{t} = \sum_{i} P_{i,\text{base}} \times Q_{i,t}\]</div>
+<div class="vars"><dl><dt>\(P_{i,t}\)</dt><dd>price of final good \(i\) in year \(t\)</dd><dt>\(Q_{i,t}\)</dt><dd>quantity of good \(i\) produced in year \(t\)</dd><dt>\(P_{i,\text{base}}\)</dt><dd>price of good \(i\) in the base year</dd></dl><p>Dollars. Only final goods produced in the country in year \(t\).</p><p><strong>Which one?</strong> Nominal GDP values output at current prices, so it rises with inflation. Real GDP holds prices at base-year levels, so it changes only when quantities change: use it to compare output across years.</p></div>
+<details class="worked"><summary>Worked example</summary><p>In 2025: 100 kg of apples at $3 and 50 shirts at $20. Base-year (2020) prices: apples $2, shirts $25.</p>\[\text{Nominal GDP}_{2025} = 100 \times 3 + 50 \times 20 = 1{,}300\]\[\text{Real GDP}_{2025} = 100 \times 2 + 50 \times 25 = 1{,}450\]<p>Nominal GDP = <strong>$1,300</strong>; real GDP (2020 prices) = <strong>$1,450</strong>.</p></details>
 <p>Set 1 Q17: 10,000×$2 + 2,000×$150 + 4,000×$25 + 8,000×$1 = <strong>$428,000</strong>. Multiply each good's price by its quantity before adding; never add quantities of different goods.</p>
 
 <h3>Income approach</h3>
@@ -238,11 +256,15 @@
 <li><strong>Nominal GDP</strong> uses current-year prices; <strong>real GDP</strong> holds prices fixed, so it changes only when quantities change.</li>
 <li>Nominal GDP can rise purely because prices rose; real GDP is the measure of output growth.</li>
 </ul>
-<div class="formula">GDP deflator = (nominal GDP / real GDP) × 100</div>
-<p>Set 1 Q8: 12,000 / 10,500 × 100 = 114.29 ≈ <strong>114</strong>. A deflator of 114 means prices are 14% above the base year, <em>not</em> that inflation was 14% this year; inflation needs two years' deflators. The deflator covers domestically produced final output, so it includes exports and <strong>excludes imports</strong>; the CPI covers a consumer basket, imports included.</p>
+<div class="formula">\[\text{GDP deflator}_{t} = \frac{\text{Nominal GDP}_{t}}{\text{Real GDP}_{t}} \times 100\]\[\text{Inflation (\%)} = \frac{\text{deflator}_{t} - \text{deflator}_{t-1}}{\text{deflator}_{t-1}} \times 100\]</div>
+<div class="vars"><dl><dt>\(\text{deflator}_{t}\)</dt><dd>index number; equals 100 in the base year</dd></dl><p>The deflator is an index, not a percentage. A deflator of 114 means prices are 14% above the base year, not 14% inflation this year.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Nominal GDP = $12,000 and real GDP = $10,500. Next year the deflator is 120.</p>\[\text{GDP deflator} = \frac{12{,}000}{10{,}500} \times 100 = 114.29\]\[\text{Inflation} = \frac{120 - 114.29}{114.29} \times 100 = 5.0\%\]<p>Deflator ≈ <strong>114</strong> (Set 1 Q8); inflation to the next year ≈ <strong>5.0%</strong>.</p></details>
+<p>Set 1 Q8: \(\dfrac{12{,}000}{10{,}500} \times 100 = 114.29\) ≈ <strong>114</strong>. A deflator of 114 means prices are 14% above the base year, <em>not</em> that inflation was 14% this year; inflation needs two years' deflators. The deflator covers domestically produced final output, so it includes exports and <strong>excludes imports</strong>; the CPI covers a consumer basket, imports included.</p>
 
 <h3>Other measures of income</h3>
-<div class="formula">GNI = GDP + net primary (factor) income from abroad<br>NNI = GNI − depreciation<br>Disposable income = household income − personal taxes (+ transfers, if not already included)</div>
+<div class="formula">\[\text{GNI} = \text{GDP} + \text{NFIA}\]\[\text{NNI} = \text{GNI} - \text{depreciation}\]\[Y_{d} = \text{personal income} - \text{personal taxes}\]</div>
+<div class="vars"><dl><dt>\(\text{NFIA}\)</dt><dd>net factor income from abroad: income residents earn abroad minus income foreigners earn in Canada</dd><dt>\(\text{depreciation}\)</dt><dd>capital worn out producing GDP (consumption of fixed capital)</dd><dt>\(Y_{d}\)</dt><dd>disposable income</dd></dl><p>Dollars per period. If the starting income figure does <em>not</em> already include transfer payments, add them: \(Y_d = \text{personal income} + TR - \text{personal taxes}\). Never add transfers twice.</p></div>
+<details class="worked"><summary>Worked example</summary><p>GDP = $2,000 billion; Canadians earn $60 billion abroad; foreigners earn $90 billion in Canada; depreciation = $250 billion.</p>\[\text{NFIA} = 60 - 90 = -30\]\[\text{GNI} = 2{,}000 + (-30) = 1{,}970\]\[\text{NNI} = 1{,}970 - 250 = 1{,}720\]<p>NNI = <strong>$1,720 billion</strong>. Disposable income example: household income $60,000 (transfers included) − taxes $12,000 = <strong>$48,000</strong>.</p></details>
 <ul>
 <li><strong>GDP</strong> is about <em>where</em> production happens; <strong>GNI</strong> is about <em>whose</em> residents earn the income. Profits from a foreign-owned Canadian mine are Canadian GDP but count in the owners' country's GNI. A cross-border takeover by itself creates no new production.</li>
 <li><strong>Depreciation</strong> (consumption of fixed capital) is the capital worn out producing GDP. With zero net factor income from abroad, as in the practice questions: Q15 NNI 20 + depreciation 1.5 = GDP <strong>$21.5 billion</strong>; Q19 GDP 1,800 − depreciation 300 = NNI <strong>$1,500 billion</strong>.</li>
@@ -259,16 +281,18 @@
 
 <h3>Who is in the labour force</h3>
 <p>The working-age population splits into the <strong>employed</strong>, the <strong>unemployed</strong> (no job, but actively looking or on temporary layoff) and people <strong>not in the labour force</strong> (retirees, full-time students not looking, discouraged workers).</p>
-<div class="formula">Labour force = employed + unemployed<br>Unemployment rate = unemployed / labour force × 100<br>Participation rate = labour force / working-age population × 100<br>Employment rate = employed / working-age population × 100</div>
+<div class="formula">\[LF = E + U\]\[\text{Unemployment rate (\%)} = \frac{U}{LF} \times 100\]\[\text{Participation rate (\%)} = \frac{LF}{\text{POP}} \times 100\]\[\text{Employment rate (\%)} = \frac{E}{\text{POP}} \times 100\]</div>
+<div class="vars"><dl><dt>\(E\)</dt><dd>number employed</dd><dt>\(U\)</dt><dd>number unemployed (no job, actively looking or on temporary layoff)</dd><dt>\(LF\)</dt><dd>labour force</dd><dt>\(\text{POP}\)</dt><dd>working-age population (includes people not in the labour force)</dd></dl><p>All counts in the same units (people, thousands or millions); results in percent.</p><p><strong>Which one?</strong> The unemployment rate divides by the labour force; the participation and employment rates divide by the whole working-age population.</p></div>
+<details class="worked"><summary>Worked example</summary><p>46 million employed, 4 million unemployed, working-age population 80 million.</p>\[LF = 46 + 4 = 50\]\[\text{Unemployment rate} = \frac{4}{50} \times 100 = 8\%\]\[\text{Participation rate} = \frac{50}{80} \times 100 = 62.5\%\]\[\text{Employment rate} = \frac{46}{80} \times 100 = 57.5\%\]<p>Unemployment rate <strong>8%</strong>, participation <strong>62.5%</strong>, employment rate <strong>57.5%</strong>.</p></details>
 <div class="table-wrap"><table>
 <thead><tr><th>Change</th><th>Unemployment rate</th><th>Participation rate</th></tr></thead>
 <tbody>
 <tr><td>A discouraged worker stops looking</td><td>Falls (leaves numerator and denominator)</td><td>Falls</td></tr>
 <tr><td>Discouraged workers start looking again in a recovery</td><td>Can <strong>rise</strong> before hiring catches up</td><td>Rises</td></tr>
-<tr><td>Newly counted <em>employed</em> people added to both LF and population (e.g. military, Set 1 Q41)</td><td>Falls: U / (LF + M) &lt; U / LF</td><td>Rises if it was below 100%</td></tr>
+<tr><td>Newly counted <em>employed</em> people added to both LF and population (e.g. military, Set 1 Q41)</td><td>Falls: \(\dfrac{U}{LF + M} &lt; \dfrac{U}{LF}\)</td><td>Rises if it was below 100%</td></tr>
 <tr><td>An unemployed person finds a job</td><td>Falls</td><td>Unchanged</td></tr>
 </tbody></table></div>
-<p>Example: 46 employed, 4 unemployed, working-age population 80. LF = 50, u = 4/50 = 8%, participation = 50/80 = 62.5%.</p>
+<p>Example: 46 employed, 4 unemployed, working-age population 80. \(LF = 50\), \(u = \dfrac{4}{50} \times 100 = 8\%\), participation \(= \dfrac{50}{80} \times 100 = 62.5\%\).</p>
 
 <h3>Types of unemployment</h3>
 <div class="table-wrap"><table>
@@ -279,7 +303,9 @@
 <tr><td><strong>Cyclical</strong></td><td>Too little spending in a recession</td><td>Construction workers laid off when demand collapses</td></tr>
 <tr><td><strong>Seasonal</strong></td><td>Regular seasonal patterns (often removed by seasonal adjustment)</td><td>A ski-resort worker in summer</td></tr>
 </tbody></table></div>
-<div class="formula">Natural rate = frictional + structural<br>Full employment: cyclical unemployment = 0, so actual rate = natural rate</div>
+<div class="formula">\[u^{*} = u_{\text{frictional}} + u_{\text{structural}}\]\[u_{\text{cyclical}} = u - u^{*}\]</div>
+<div class="vars"><dl><dt>\(u\)</dt><dd>actual unemployment rate (%)</dd><dt>\(u^{*}\)</dt><dd>natural rate of unemployment (%)</dd></dl><p>All in percent; differences are in percentage points. Full employment means \(u_{\text{cyclical}} = 0\), i.e. \(u = u^{*}\), not zero unemployment.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Actual rate 8.5%; frictional 2.5%; structural 3.5%.</p>\[u^{*} = 2.5 + 3.5 = 6\%\]\[u_{\text{cyclical}} = 8.5 - 6 = 2.5 \text{ percentage points}\]<p>Cyclical unemployment = <strong>2.5 percentage points</strong>.</p></details>
 <div class="callout"><p><strong>Trap.</strong> Full employment does <em>not</em> mean zero unemployment, and frictional unemployment doesn't have to be eliminated to reach potential GDP. Cyclical unemployment = actual rate − natural rate.</p></div>
 
 <h3>Explaining unemployment</h3>
@@ -314,28 +340,36 @@
 </tbody></table></div>
 
 <h3>Inflation rate</h3>
-<div class="formula">Inflation rate = (index this year − index last year) / index last year × 100</div>
-<p>Always divide by the <strong>earlier</strong> year. CPI 207.3 → 215.3: 8/207.3 = <strong>3.86%</strong>, not 8%. CPI 121.7 → 122.8: 0.90%. CPI 100 → 120: 20%. A falling index means <strong>deflation</strong>.</p>
+<div class="formula">\[\pi_{t} = \frac{P_{t} - P_{t-1}}{P_{t-1}} \times 100\]</div>
+<div class="vars"><dl><dt>\(\pi_{t}\)</dt><dd>inflation rate in year \(t\), percent</dd><dt>\(P_{t}\)</dt><dd>price index (CPI or GDP deflator) in year \(t\)</dd></dl><p>Always divide by the <em>earlier</em> year's index. A negative result is deflation. A change in index points is not a percentage.</p></div>
+<details class="worked"><summary>Worked example</summary><p>The CPI rises from 207.3 to 215.3.</p>\[\pi = \frac{215.3 - 207.3}{207.3} \times 100 = \frac{8.0}{207.3} \times 100 = 3.86\%\]<p>Inflation ≈ <strong>3.86%</strong>, not 8% (Set 1 Q34).</p></details>
+<p>Always divide by the <strong>earlier</strong> year. CPI 207.3 → 215.3: \(\dfrac{8}{207.3} \times 100\) = <strong>3.86%</strong>, not 8%. CPI 121.7 → 122.8: 0.90%. CPI 100 → 120: 20%. A falling index means <strong>deflation</strong>.</p>
 
 <h3>Building a fixed-basket CPI</h3>
-<div class="formula">CPI_t = (cost of the <em>base-year basket</em> at year-t prices) / (cost of the same basket at base-year prices) × 100</div>
-<p>Set 1 Q39: base basket 100 kg meat and 200 kg potatoes. Base cost 100×$10 + 200×$2 = $1,400. 2014 cost of the <em>same</em> basket 100×$12 + 200×$3 = $1,800. CPI = 1,800/1,400 × 100 = 128.57 ≈ <strong>129</strong>. Using 2014's quantities is the classic mistake.</p>
+<div class="formula">\[\text{CPI}_{t} = \frac{\sum_{i} P_{i,t} \times Q_{i,\text{base}}}{\sum_{i} P_{i,\text{base}} \times Q_{i,\text{base}}} \times 100\]</div>
+<div class="vars"><dl><dt>\(Q_{i,\text{base}}\)</dt><dd>quantity of good \(i\) in the fixed base-year basket</dd><dt>\(P_{i,t}\)</dt><dd>price of good \(i\) in year \(t\)</dd></dl><p>Index number (base year = 100). The quantities never change: only prices do. That is why the CPI has substitution bias.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Base basket: 100 kg of meat and 200 kg of potatoes. Base prices $10 and $2; this year $12 and $3.</p>\[\text{CPI} = \frac{100 \times 12 + 200 \times 3}{100 \times 10 + 200 \times 2} \times 100\]\[= \frac{1{,}800}{1{,}400} \times 100 = 128.57\]<p>CPI ≈ <strong>129</strong> (Set 1 Q39). Using this year's quantities instead is the classic mistake.</p></details>
+<p>Set 1 Q39: base basket 100 kg meat and 200 kg potatoes. Base cost 100×$10 + 200×$2 = $1,400. 2014 cost of the <em>same</em> basket 100×$12 + 200×$3 = $1,800. \(\text{CPI} = \dfrac{1{,}800}{1{,}400} \times 100 = 128.57\) ≈ <strong>129</strong>. Using 2014's quantities is the classic mistake.</p>
 <div class="demo" data-demo="cpi"></div>
 
 <h3>Substitution bias</h3>
 <p>When a good's relative price rises, consumers switch to cheaper substitutes (chicken for beef). A fixed basket ignores that switch, so the CPI <strong>overstates</strong> the rise in the true cost of living, and CPI-indexed pay or benefits <strong>overcompensate</strong>.</p>
 
 <h3>Real values</h3>
-<div class="formula">Value in year-b dollars = value in year a × CPI_b / CPI_a<br>Real wage = nominal wage / (CPI / 100)<br>Real wage growth ≈ nominal wage growth − inflation</div>
+<div class="formula">\[V_{b} = V_{a} \times \frac{\text{CPI}_{b}}{\text{CPI}_{a}}\]\[\text{Real wage}_{t} = \frac{W_{t} \times 100}{\text{CPI}_{t}}\]\[\text{Real wage growth (\%)} = \left(\frac{\text{Real wage}_{t}}{\text{Real wage}_{t-1}} - 1\right) \times 100\]\[\text{Real wage growth (\%)} \approx g_{W} - \pi\]</div>
+<div class="vars"><dl><dt>\(V_{a}\)</dt><dd>a dollar amount in year \(a\)</dd><dt>\(V_{b}\)</dt><dd>the amount with the same purchasing power in year \(b\)</dd><dt>\(W_{t}\)</dt><dd>nominal wage in year \(t\)</dd><dt>\(g_{W}\)</dt><dd>nominal wage growth (%)</dd><dt>\(\pi\)</dt><dd>inflation (%)</dd></dl><p>Real wages are in base-year dollars. The “≈” form subtracts percentages and is accurate only for small rates.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Salary of $60,000 when the CPI was 90.4; CPI now 126.6. Wage $25.11 at CPI 126.6, then $25.48 at CPI 128.1.</p>\[V = 60{,}000 \times \frac{126.6}{90.4} = 84{,}026.55\]\[\text{Real wage}_{1} = \frac{25.11 \times 100}{126.6} = 19.834\]\[\text{Real wage}_{2} = \frac{25.48 \times 100}{128.1} = 19.891\]\[\left(\frac{19.891}{19.834} - 1\right) \times 100 = 0.29\%\]<p>Equivalent salary ≈ <strong>$84,027</strong> (Set 1 Q40); real wage growth ≈ <strong>0.3%</strong> (Set 1 Q42). Check: 1.47% nominal growth − 1.18% inflation ≈ 0.29%.</p></details>
 <ul>
-<li>Set 1 Q40: $60,000 with CPI 90.4 in the old year and 126.6 later: 60,000 × 126.6 / 90.4 = <strong>$84,027</strong>.</li>
-<li>Set 1 Q42: $25.11 at CPI 126.6 → real $19.83; $25.48 at CPI 128.1 → real $19.89. Real wage growth = 19.8907/19.8341 − 1 ≈ <strong>0.3%</strong>, even though the nominal wage rose 1.5%.</li>
+<li>Set 1 Q40: $60,000 with CPI 90.4 in the old year and 126.6 later: \(60{,}000 \times \dfrac{126.6}{90.4} = 84{,}026.55\) ≈ <strong>$84,027</strong>.</li>
+<li>Set 1 Q42: $25.11 at CPI 126.6 → real $19.83; $25.48 at CPI 128.1 → real $19.89. Real wage growth \(= \left(\dfrac{19.8907}{19.8341} - 1\right) \times 100 = 0.29\%\) ≈ <strong>0.3%</strong>, even though the nominal wage rose 1.5%.</li>
 <li>A 5% raise during 8% inflation is a real pay cut of about 3%.</li>
 </ul>
 
 <h3>Real vs nominal interest rates</h3>
-<div class="formula">Real interest rate ≈ nominal interest rate − inflation</div>
-<p>6% nominal with 2% inflation: real ≈ <strong>4%</strong> (the exact value, 1.06/1.02 − 1 = 3.92%, is why the course uses the approximation). If inflation exceeds the nominal rate, the real return is negative. Borrowing decisions use <em>expected</em> inflation; what actually happens depends on <em>actual</em> inflation.</p>
+<div class="formula">\[r \approx i - \pi\]\[1 + r = \frac{1 + i}{1 + \pi} \quad \text{(exact; rates as decimals)}\]</div>
+<div class="vars"><dl><dt>\(i\)</dt><dd>nominal interest rate</dd><dt>\(r\)</dt><dd>real interest rate</dd><dt>\(\pi\)</dt><dd>inflation: expected inflation \(\pi^{e}\) for decisions made in advance, actual inflation for the realized return</dd></dl><p>The approximation uses percentages (6 − 2 = 4). The exact form uses decimals (0.06, 0.02). The course uses the approximation unless told otherwise.</p><p><strong>Which one?</strong> The nominal rate is what the contract states; the real rate is what the lender gains in purchasing power. If inflation is above the nominal rate, the real rate is negative.</p></div>
+<details class="worked"><summary>Worked example</summary><p>A loan pays 6% nominal interest; inflation is 2%.</p>\[r \approx 6\% - 2\% = 4\%\]\[r = \frac{1.06}{1.02} - 1 = 0.0392 = 3.92\%\]<p>Real rate ≈ <strong>4%</strong> (exact 3.92%) (Set 1 Q32).</p></details>
+<p>6% nominal with 2% inflation: real ≈ <strong>4%</strong> (the exact value, \(\left(\dfrac{1.06}{1.02} - 1\right) \times 100 = 3.92\%\), is why the course uses the approximation). If inflation exceeds the nominal rate, the real return is negative. Borrowing decisions use <em>expected</em> inflation; what actually happens depends on <em>actual</em> inflation.</p>
 
 <h3>Costs of inflation</h3>
 <ul>
@@ -353,14 +387,18 @@
 <p class="lead">Long-run living standards rise with real GDP per person; saving supplies the funds for the investment that drives it; and around that trend the economy moves through expansions and recessions.</p>
 
 <h3>Living standards and productivity</h3>
-<div class="formula">Real GDP per capita = real GDP / population<br>Growth of real GDP per capita ≈ growth of real GDP − population growth<br>Labour productivity = real GDP / hours worked</div>
+<div class="formula">\[\text{Real GDP per capita} = \frac{\text{Real GDP}}{\text{Population}}\]\[g_{\text{per capita}} \approx g_{Y} - g_{\text{pop}}\]\[\text{Labour productivity} = \frac{\text{Real GDP}}{\text{Hours worked}}\]</div>
+<div class="vars"><dl><dt>\(g_{Y}\)</dt><dd>growth rate of real GDP (%)</dd><dt>\(g_{\text{pop}}\)</dt><dd>population growth rate (%)</dd><dt>\(g_{\text{per capita}}\)</dt><dd>growth of real GDP per person (%)</dd></dl><p>The growth approximation subtracts percentages; it is accurate for small rates.</p><p><strong>Which one?</strong> GDP growth measures the whole economy; per-capita growth measures the average person. If population grows faster than GDP, GDP per person falls.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Real GDP grows 2.5% and population 1%. Separately: real GDP $2,000 billion, population 40 million, 60 billion hours worked.</p>\[g_{\text{per capita}} \approx 2.5 - 1 = 1.5\%\]\[\text{exact: } \left(\frac{1.025}{1.01} - 1\right) \times 100 = 1.49\%\]\[\frac{2{,}000 \text{ billion}}{40 \text{ million}} = 50{,}000 \text{ per person}\]\[\frac{2{,}000 \text{ billion}}{60 \text{ billion hours}} = 33.33 \text{ per hour}\]<p>Per-capita growth ≈ <strong>1.5%</strong>; GDP per person <strong>$50,000</strong>; productivity <strong>$33.33 per hour</strong>.</p></details>
 <p>Real GDP growing 2% while population grows 3% means GDP per person <em>falls</em> about 1%. Labour productivity, output per hour, is the main driver of income per person.</p>
 
 <h3>Growth-rate arithmetic</h3>
-<div class="formula">Annual growth = (Y_this year / Y_last year − 1) × 100<br>Cumulative growth = (Y_end / Y_start − 1) × 100<br>Average (compound) annual growth = (Y_end / Y_start)^(1/n) − 1<br>Rule of 70: doubling time ≈ 70 / growth rate (in %)</div>
+<div class="formula">\[g_{t} = \frac{Y_{t} - Y_{t-1}}{Y_{t-1}} \times 100\]\[\text{Cumulative growth (\%)} = \frac{Y_{\text{end}} - Y_{\text{start}}}{Y_{\text{start}}} \times 100\]\[\text{Compound annual growth rate (\%)} = \left[\left(\frac{Y_{\text{end}}}{Y_{\text{start}}}\right)^{\frac{1}{n}} - 1\right] \times 100\]\[\text{Doubling time (years)} \approx \frac{70}{g}\]\[\text{Exact doubling time (years)} = \frac{\ln 2}{\ln\left(1 + \frac{g}{100}\right)}\]</div>
+<div class="vars"><dl><dt>\(Y_{t}\)</dt><dd>real GDP (or GDP per person) in year \(t\)</dd><dt>\(n\)</dt><dd>number of year-to-year intervals: 2020 → 2023 is \(n = 3\)</dd><dt>\(g\)</dt><dd>growth rate in percent (enter 2 for 2%, not 0.02)</dd></dl><p>All results are percentages. The rule of 70 is an approximation for steady growth.</p><p><strong>Which one?</strong> Annual growth compares one year with the year before. Cumulative growth is the total change over several years. The compound annual rate is the steady yearly rate that produces that total; dividing the cumulative rate by \(n\) overstates it.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Real GDP goes from $800 billion to $824 billion in one year; from $500 billion (2020) to $580 billion (2023); and grows 2% a year.</p>\[g = \frac{824 - 800}{800} \times 100 = 3\%\]\[\text{Cumulative} = \frac{580 - 500}{500} \times 100 = 16\%\]\[\text{CAGR} = \left[\left(\frac{580}{500}\right)^{\frac{1}{3}} - 1\right] \times 100\]\[= \left(1.16^{\frac{1}{3}} - 1\right) \times 100 = 5.07\%\]\[\text{Doubling time} \approx \frac{70}{2} = 35 \text{ years}\]<p>Annual growth <strong>3%</strong>; cumulative <strong>16%</strong>; compound annual growth <strong>5.07%</strong> (not \(\dfrac{16}{3} = 5.33\%\)); doubling in about <strong>35 years</strong>.</p></details>
 <ul>
 <li>n is the number of year-to-year <strong>intervals</strong>: 2012 → 2015 is 3 years, not 4.</li>
-<li>At 2% a year, real GDP doubles in about 70/2 = <strong>35 years</strong>; at 3.5%, 20 years. The exact value is ln 2 / ln(1 + g).</li>
+<li>At 2% a year, real GDP doubles in about \(\dfrac{70}{2}\) = <strong>35 years</strong>; at 3.5%, 20 years. The exact value is \(\dfrac{\ln 2}{\ln\left(1 + \dfrac{g}{100}\right)}\), with \(g\) in percent.</li>
 <li>Small differences compound: over 35 years, 2% growth doubles income, 4% growth quadruples it.</li>
 </ul>
 <div class="demo" data-demo="rule70"></div>
@@ -375,7 +413,9 @@
 </ul>
 
 <h3>Private, public and national saving</h3>
-<div class="formula">S_private = Y + TR − T − C<br>S_public = T − G − TR  (the budget balance)<br>S_national = S_private + S_public = Y − C − G  (closed economy)<br>Deficit = G + TR − T</div>
+<div class="formula">\[S_{\text{private}} = Y + TR - T - C\]\[S_{\text{public}} = T - G - TR\]\[S_{\text{national}} = S_{\text{private}} + S_{\text{public}} = Y - C - G\]\[\text{Budget deficit} = G + TR - T = -S_{\text{public}}\]</div>
+<div class="vars"><dl><dt>\(TR\)</dt><dd>government transfer payments</dd><dt>\(T\)</dt><dd>taxes</dd><dt>\(G\)</dt><dd>government purchases</dd></dl><p>Dollars per period. \(S_{\text{national}} = Y - C - G\) holds for a closed economy, where it also equals investment.</p><p><strong>Which one?</strong> Private saving is what households keep after taxes, transfers and consumption; public saving is the government's budget balance; national saving adds them. Transfers raise private saving and lower public saving by the same amount.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Y = 1,000, C = 700, G = 200, T = 180, TR = 40 ($ billions).</p>\[S_{\text{private}} = 1{,}000 + 40 - 180 - 700 = 160\]\[S_{\text{public}} = 180 - 200 - 40 = -60\]\[S_{\text{national}} = 160 + (-60) = 100\]\[\text{check: } Y - C - G = 1{,}000 - 700 - 200 = 100\]<p>Private saving <strong>$160 billion</strong>, public saving <strong>−$60 billion</strong> (a $60 billion deficit), national saving <strong>$100 billion</strong>.</p></details>
 <p>A budget <strong>surplus</strong> is positive public saving; a <strong>deficit</strong> is negative public saving. With private saving unchanged, a bigger deficit lowers national saving: loanable-funds supply shifts <strong>left</strong>, the real interest rate rises and private investment falls. That is <strong>crowding out</strong>. Borrowing finances a deficit; it doesn't make it disappear.</p>
 <p>Example: Y = 1,000, C = 700, G = 200, T = 180, TR = 40. Private saving = 1,000 + 40 − 180 − 700 = 160; public saving = 180 − 200 − 40 = −60; national saving = 100 = Y − C − G.</p>
 <div class="demo" data-demo="loanable"></div>
@@ -399,9 +439,11 @@
 <p class="lead">Output per hour rises with capital per hour, but with diminishing returns, so only continuing technological change can keep it growing at a steady rate.</p>
 
 <h3>The per-worker production function</h3>
-<div class="formula">Real GDP per hour = f(capital per hour, technology)</div>
+<div class="formula">\[\frac{Y}{L} = f\left(\frac{K}{L},\, A\right)\]</div>
+<div class="vars"><dl><dt>\(\dfrac{Y}{L}\)</dt><dd>real GDP per hour worked</dd><dt>\(\dfrac{K}{L}\)</dt><dd>real capital per hour worked</dd><dt>\(A\)</dt><dd>technology</dd></dl><p>A relationship, not a formula to compute: \(f\) rises with \(K/L\) at a decreasing rate (diminishing returns). A rise in \(A\) shifts the whole curve up. The course gives no specific functional form; the demo uses one only as an illustration.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Capital per hour rises from $40 to $50 to $60; output per hour goes from $200 to $260 to $300.</p>\[\Delta\left(\frac{Y}{L}\right)_{1} = 260 - 200 = 60\]\[\Delta\left(\frac{Y}{L}\right)_{2} = 300 - 260 = 40\]<p>Equal $10 steps in capital add <strong>$60</strong> then <strong>$40</strong>: diminishing returns.</p></details>
 <ul>
-<li>Horizontal axis: real capital per hour worked (K/L). Vertical axis: real GDP per hour (Y/L).</li>
+<li>Horizontal axis: real capital per hour worked \(\left(\dfrac{K}{L}\right)\). Vertical axis: real GDP per hour \(\left(\dfrac{Y}{L}\right)\).</li>
 <li>More capital per hour with the same technology is a <strong>movement along</strong> the curve (A → B). Better technology <strong>shifts the curve up</strong>.</li>
 <li>Reading the graph
 : if capital per hour rises from $40 to $50 and output per hour rises from $250 to $400, the gain is $150 per hour.</li>
@@ -445,7 +487,9 @@
 <p class="lead">In the short run, firms produce what they expect to sell, so real GDP settles where planned aggregate expenditure equals output, and any change in autonomous spending moves GDP by a multiple of itself.</p>
 
 <h3>Planned spending vs actual GDP</h3>
-<div class="formula">Planned AE = C + I_planned + G + NX<br>GDP = C + I_actual + G + NX<br>Unplanned inventory change = GDP − AE = I_actual − I_planned</div>
+<div class="formula">\[AE = C + I^{\text{planned}} + G + NX\]\[Y = C + I^{\text{actual}} + G + NX\]\[\text{Unplanned inventory change} = Y - AE = I^{\text{actual}} - I^{\text{planned}}\]</div>
+<div class="vars"><dl><dt>\(AE\)</dt><dd>planned aggregate expenditure</dd><dt>\(Y\)</dt><dd>real GDP (actual output)</dd></dl><p>Dollars per period. Positive: unsold goods pile up, so firms cut output. Negative: inventories fall unexpectedly, so firms raise output.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Real GDP is $900 billion; C = 600, planned I = 150, G = 120, NX = 10 ($ billions).</p>\[AE = 600 + 150 + 120 + 10 = 880\]\[Y - AE = 900 - 880 = 20\]<p>Inventories rise <strong>$20 billion</strong> more than planned; output will fall.</p></details>
 <div class="table-wrap"><table>
 <thead><tr><th>If…</th><th>Inventories</th><th>Firms then</th><th>GDP</th></tr></thead>
 <tbody>
@@ -456,11 +500,13 @@
 <p>Planned investment $15 billion, actual investment $10 billion: inventories fell $5 billion more than planned, so AE exceeded GDP by $5 billion and firms will expand output.</p>
 
 <h3>Consumption</h3>
-<div class="formula">C = autonomous consumption + MPC × Yd<br>MPC = ΔC / ΔYd,   MPS = ΔS / ΔYd,   MPC + MPS = 1<br>Yd = Y − net taxes = Y + TR − T</div>
+<div class="formula">\[C = a + MPC \times Y_{d}\]\[MPC = \frac{\Delta C}{\Delta Y_{d}}, \qquad MPS = \frac{\Delta S}{\Delta Y_{d}}, \qquad MPC + MPS = 1\]\[Y_{d} = Y - NT = Y + TR - T\]</div>
+<div class="vars"><dl><dt>\(a\)</dt><dd>autonomous consumption (the intercept)</dd><dt>\(MPC\)</dt><dd>marginal propensity to consume, a decimal between 0 and 1</dd><dt>\(MPS\)</dt><dd>marginal propensity to save</dd><dt>\(Y_{d}\)</dt><dd>disposable income</dd><dt>\(NT\)</dt><dd>net taxes: taxes minus transfers</dd></dl><p>MPC and MPS are decimals (0.75, not 75%). A change in \(Y_d\) is a movement along the consumption function; wealth, expectations, the price level and interest rates shift it.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Disposable income rises from $10,000 to $12,000 and consumption from $9,000 to $10,500.</p>\[MPC = \frac{10{,}500 - 9{,}000}{12{,}000 - 10{,}000} = \frac{1{,}500}{2{,}000} = 0.75\]\[MPS = 1 - 0.75 = 0.25\]<p>MPC = <strong>0.75</strong>, MPS = <strong>0.25</strong>.</p></details>
 <ul>
 <li><strong>Autonomous</strong> consumption doesn't depend on income (the intercept); <strong>induced</strong> consumption does (MPC × Yd).</li>
 <li>A change in current disposable income is a <strong>movement along</strong> the consumption function. A change in <strong>household wealth</strong> (stock or house prices), <strong>expected future income</strong>, the <strong>price level</strong> or the <strong>interest rate</strong> <strong>shifts</strong> it.</li>
-<li>Disposable income rises from $10,000 to $12,000 and consumption from $9,000 to $10,500: MPC = 1,500/2,000 = 0.75, MPS = 0.25.</li>
+<li>Disposable income rises from $10,000 to $12,000 and consumption from $9,000 to $10,500: \(MPC = \dfrac{1{,}500}{2{,}000} = 0.75\), \(MPS = 1 - 0.75 = 0.25\).</li>
 <li>A higher CPP contribution lowers take-home pay. A $1,000 rise with MPC = 0.75 cuts consumption by $750 and saving by $250.</li>
 </ul>
 
@@ -481,8 +527,10 @@
 <div class="demo" data-demo="cross"></div>
 
 <h3>The multiplier</h3>
-<div class="formula">Multiplier = ΔY / ΔAutonomous spending = 1 / (1 − MPC) = 1 / MPS<br>ΔY = multiplier × ΔA,    required ΔA = desired ΔY / multiplier</div>
-<p>A $10 billion rise in investment becomes someone's income, they spend MPC of it, that becomes someone else's income, and so on: ΔY = 10 × (1 + MPC + MPC² + …) = 10 / (1 − MPC). With MPC = 0.75 the multiplier is 4 and GDP rises $40 billion. To close a $24 billion gap with MPC = 0.6, the multiplier is 2.5, so autonomous spending must rise $24/2.5 = <strong>$9.6 billion</strong>. A higher MPC means a bigger multiplier. The simple multiplier assumes a fixed price level and ignores import and tax leakages, which make the real-world multiplier smaller.</p>
+<div class="formula">\[k = \frac{\Delta Y}{\Delta A} = \frac{1}{1 - MPC} = \frac{1}{MPS}\]\[Y^{\text{eq}} = \frac{A}{1 - MPC}\]\[\Delta Y = k \times \Delta A, \qquad \Delta A_{\text{required}} = \frac{\Delta Y_{\text{desired}}}{k}\]</div>
+<div class="vars"><dl><dt>\(k\)</dt><dd>the spending multiplier</dd><dt>\(A\)</dt><dd>autonomous spending: the part of AE that does not depend on \(Y\), so \(AE = A + MPC \times Y\)</dd><dt>\(Y^{\text{eq}}\)</dt><dd>equilibrium real GDP</dd></dl><p>Simple model: fixed price level, no taxes that vary with income, no imports. Leakages make the real multiplier smaller.</p></div>
+<details class="worked"><summary>Worked example</summary><p>MPC = 0.6 and real GDP is $24 billion below potential. Separately, autonomous spending is $300 billion.</p>\[k = \frac{1}{1 - 0.6} = 2.5\]\[\Delta A_{\text{required}} = \frac{24}{2.5} = 9.6\]\[Y^{\text{eq}} = \frac{300}{1 - 0.6} = 750\]<p>Autonomous spending must rise <strong>$9.6 billion</strong> (Set 3 Q19); equilibrium GDP is <strong>$750 billion</strong>. Multiplying 24 × 2.5 instead is the classic mistake.</p></details>
+<p>A $10 billion rise in investment becomes someone's income, they spend MPC of it, that becomes someone else's income, and so on: \(\Delta Y = 10 \times \left(1 + MPC + MPC^{2} + \cdots\right) = \dfrac{10}{1 - MPC}\). With MPC = 0.75 the multiplier is 4 and GDP rises $40 billion. To close a $24 billion gap with MPC = 0.6, the multiplier is 2.5, so autonomous spending must rise \(\dfrac{24}{2.5}\) = <strong>$9.6 billion</strong>. A higher MPC means a bigger multiplier. The simple multiplier assumes a fixed price level and ignores import and tax leakages, which make the real-world multiplier smaller.</p>
 
 <div class="fig" data-fig="crossshift"></div>
 <h3>From AE to the aggregate demand curve</h3>
@@ -524,7 +572,9 @@
 <div class="callout"><p><strong>Trap.</strong> Potential GDP is not the maximum output possible and doesn't mean zero unemployment; actual GDP can be above it for a while.</p></div>
 
 <h3>Equilibrium and output gaps</h3>
-<div class="formula">Output gap = actual real GDP − potential GDP<br>Output gap % = (Y − Y*) / Y* × 100</div>
+<div class="formula">\[\text{Output gap} = Y - Y^{*}\]\[\text{Output gap (\%)} = \frac{Y - Y^{*}}{Y^{*}} \times 100\]</div>
+<div class="vars"><dl><dt>\(Y\)</dt><dd>actual real GDP</dd><dt>\(Y^{*}\)</dt><dd>potential GDP in the same year</dd></dl><p>Negative: recessionary gap. Positive: inflationary gap. Divide by potential, not actual, GDP.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Real GDP $1.94 trillion; potential $2.00 trillion.</p>\[Y - Y^{*} = 1.94 - 2.00 = -0.06\]\[\frac{1.94 - 2.00}{2.00} \times 100 = -3\%\]<p>A recessionary gap of <strong>$0.06 trillion</strong>, or <strong>−3%</strong>.</p></details>
 <ul>
 <li>Y &lt; Y*: <strong>recessionary gap</strong>; unemployment above the natural rate, downward pressure on wages and inflation.</li>
 <li>Y &gt; Y*: <strong>inflationary (expansionary) gap</strong>; unemployment below the natural rate, upward pressure on wages and prices.</li>
@@ -574,14 +624,18 @@
 </ul>
 
 <h3>Bank balance sheets</h3>
-<div class="formula">Assets = liabilities + net worth (owners' equity)</div>
+<div class="formula">\[\text{Assets} = \text{Liabilities} + \text{Net worth}\]</div>
+<div class="vars"><dl><dt>\(\text{Assets}\)</dt><dd>reserves, loans, securities</dd><dt>\(\text{Liabilities}\)</dt><dd>deposits and borrowing</dd><dt>\(\text{Net worth}\)</dt><dd>owners' equity: assets − liabilities</dd></dl><p>Dollars at a point in time (a stock). Negative net worth means the bank is insolvent.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Assets $250 million, liabilities $230 million; then a $35 million loan is written off.</p>\[\text{Net worth} = 250 - 230 = 20\]\[\text{After write-off: } (250 - 35) - 230 = -15\]<p>Net worth falls from <strong>$20 million</strong> to <strong>−$15 million</strong>: insolvent.</p></details>
 <ul>
 <li>Assets: reserves (vault cash and deposits at the Bank of Canada), loans, securities. Liabilities: <strong>deposits</strong> (owed to customers), borrowing.</li>
 <li>Net worth is a stock, not a profit. Assets $100,000 and liabilities $90,000 give net worth $10,000; a $15,000 loan write-off would make it −$5,000: the bank is <strong>insolvent</strong>. Being short of cash (illiquid) is different from being insolvent.</li>
 </ul>
 
 <h3>Desired and excess reserves</h3>
-<div class="formula">Desired reserves = desired reserve ratio × deposits<br>Excess reserves = actual reserves − desired reserves</div>
+<div class="formula">\[RR^{d} = rr \times D\]\[ER = R - RR^{d}\]</div>
+<div class="vars"><dl><dt>\(D\)</dt><dd>deposits</dd><dt>\(rr\)</dt><dd>desired reserve ratio, as a decimal (8% → 0.08)</dd><dt>\(RR^{d}\)</dt><dd>desired reserves</dd><dt>\(R\)</dt><dd>actual reserves</dd><dt>\(ER\)</dt><dd>excess reserves: what the bank can lend in the simple model</dd></dl><p>Dollars. A new cash deposit is at first 100% reserves; only the desired fraction must be kept.</p><p><strong>Which one?</strong> Actual reserves are what the bank holds; desired reserves are what it wants to hold; the difference is excess reserves, which it can lend.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Deposits $100,000, actual reserves $10,000, desired reserve ratio 8%.</p>\[RR^{d} = 0.08 \times 100{,}000 = 8{,}000\]\[ER = 10{,}000 - 8{,}000 = 2{,}000\]<p>Excess reserves = <strong>$2,000</strong> (Set 4 Q20).</p></details>
 <p>In the course's simple model a bank lends out its excess reserves.</p>
 <ul>
 <li>A $10,000 deposit with a 20% desired ratio: the bank keeps $2,000 and can lend <strong>$8,000</strong>. Right after the deposit, the new $10,000 is entirely reserves.</li>
@@ -589,8 +643,10 @@
 </ul>
 
 <h3>The simple deposit multiplier</h3>
-<div class="formula">Simple deposit multiplier = 1 / desired reserve ratio<br>Maximum Δdeposits = Δreserves / desired reserve ratio</div>
-<p>$10,000 of <em>new</em> reserves with a 20% ratio can support up to 10,000 / 0.20 = <strong>$50,000</strong> of deposits as loans are redeposited bank after bank. It's an upper bound: when people hold some loans as <strong>currency</strong> or banks keep <strong>extra reserves</strong>, the real multiplier is smaller. Depositing cash you already had is not new reserves for the system as a whole, though your bank's reserves rise.</p>
+<div class="formula">\[m = \frac{1}{rr}\]\[\Delta D_{\max} = \frac{\Delta R}{rr} = m \times \Delta R\]</div>
+<div class="vars"><dl><dt>\(m\)</dt><dd>simple deposit multiplier</dd><dt>\(rr\)</dt><dd>desired reserve ratio, as a decimal</dd><dt>\(\Delta R\)</dt><dd>new reserves entering the banking system</dd></dl><p>An upper bound: it assumes every loan is redeposited and banks lend all excess reserves. Currency holdings and extra reserves make the real increase smaller.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Desired reserve ratio 20%; the system gains $10,000 of new reserves.</p>\[m = \frac{1}{0.20} = 5\]\[\Delta D_{\max} = 5 \times 10{,}000 = 50{,}000\]<p>Deposits can rise by at most <strong>$50,000</strong>.</p></details>
+<p>$10,000 of <em>new</em> reserves with a 20% ratio can support up to \(\dfrac{10{,}000}{0.20}\) = <strong>$50,000</strong> of deposits as loans are redeposited bank after bank. It's an upper bound: when people hold some loans as <strong>currency</strong> or banks keep <strong>extra reserves</strong>, the real multiplier is smaller. Depositing cash you already had is not new reserves for the system as a whole, though your bank's reserves rise.</p>
 <div class="demo" data-demo="deposits"></div>
 
 <h3>Bank runs</h3>
@@ -605,10 +661,12 @@
 </ul>
 
 <h3>The quantity theory of money</h3>
-<div class="formula">M × V = P × Y<br>Growth rates: money growth + velocity growth ≈ inflation + real GDP growth</div>
+<div class="formula">\[M \times V = P \times Y\]\[\%\Delta M + \%\Delta V \approx \%\Delta P + \%\Delta Y\]</div>
+<div class="vars"><dl><dt>\(M\)</dt><dd>money supply</dd><dt>\(V\)</dt><dd>velocity of money</dd><dt>\(P\)</dt><dd>price level</dd><dt>\(Y\)</dt><dd>real GDP</dd><dt>\(\%\Delta P\)</dt><dd>inflation rate (%)</dd></dl><p>The growth-rate form adds percentages and is an approximation. If velocity is constant, \(\%\Delta V = 0\).</p></div>
+<details class="worked"><summary>Worked example</summary><p>Money grows 7% a year, velocity is constant, real GDP grows 2% a year.</p>\[7 + 0 \approx \%\Delta P + 2\]\[\%\Delta P \approx 5\%\]<p>Inflation ≈ <strong>5%</strong>.</p></details>
 <ul>
 <li>With velocity constant, money growing 8% and real GDP growing 3% means inflation of about <strong>5%</strong>.</li>
-<li>Very rapid money creation is the cause of hyperinflation. As the price level rises, the <strong>purchasing power</strong> of each dollar falls (it's proportional to 1/P).</li>
+<li>Very rapid money creation is the cause of hyperinflation. As the price level rises, the <strong>purchasing power</strong> of each dollar falls (it's proportional to \(\dfrac{1}{P}\)).</li>
 <li>Your real income depends on nominal income <em>and</em> prices: if prices fall 2% while your wage falls 5%, you're worse off.</li>
 </ul>
 </section>
@@ -657,8 +715,10 @@
 
 <div class="fig" data-fig="policyexp"></div>
 <h3>Policy rules</h3>
-<div class="formula">Taylor rule:  target rate = r* + current inflation + ½ × inflation gap + ½ × output gap<br>inflation gap = inflation − target inflation;  output gap in %</div>
-<p>Set 4 Q39: equilibrium real rate 0, inflation 9%, target 2%, output gap 1%: 0 + 9 + ½(7) + ½(1) = <strong>13%</strong>. The unemployment rate in the question is a distractor. The rule raises the rate when inflation is above target or output above potential.</p>
+<div class="formula">\[i^{\text{target}} = r^{*} + \pi + \frac{1}{2}\left(\pi - \pi^{*}\right) + \frac{1}{2}\left(\text{output gap \%}\right)\]</div>
+<div class="vars"><dl><dt>\(i^{\text{target}}\)</dt><dd>recommended policy (overnight) rate, %</dd><dt>\(r^{*}\)</dt><dd>equilibrium real interest rate, %</dd><dt>\(\pi\)</dt><dd>current inflation, %</dd><dt>\(\pi^{*}\)</dt><dd>target inflation, %</dd><dt>\(\text{output gap \%}\)</dt><dd>\(\dfrac{Y - Y^{*}}{Y^{*}} \times 100\)</dd></dl><p>Enter every term in percent (9 for 9%). A negative output gap lowers the rate.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Set 4 Q39: \(r^{*} = 0\), inflation 9%, target 2%, output gap +1%.</p>\[i^{\text{target}} = 0 + 9 + \frac{1}{2}(9 - 2) + \frac{1}{2}(1)\]\[= 9 + 3.5 + 0.5 = 13\%\]<p>Target rate = <strong>13%</strong>. The unemployment rate in that question isn't needed.</p></details>
+<p>Set 4 Q39: equilibrium real rate 0, inflation 9%, target 2%, output gap 1%: \(0 + 9 + \dfrac{1}{2}(7) + \dfrac{1}{2}(1)\) = <strong>13%</strong>. The unemployment rate in the question is a distractor. The rule raises the rate when inflation is above target or output above potential.</p>
 <p>A <strong>monetary growth rule</strong> (monetarist) instead fixes money growth, for example equal to the long-run growth of real GDP, which gives about zero inflation if velocity is stable. These are different strategies: one sets an interest rate by feedback, the other fixes a money growth rate.</p>
 <div class="demo" data-demo="taylor"></div>
 
@@ -694,11 +754,13 @@
 
 <div class="fig" data-fig="policycon"></div>
 <h3>Government purchases and tax multipliers</h3>
-<div class="formula">Government purchases multiplier = ΔY / ΔG = 1 / (1 − MPC)<br>Tax multiplier = ΔY / ΔT = −MPC / (1 − MPC)<br>Required ΔG = (Y* − Y) / purchases multiplier</div>
+<div class="formula">\[k_{G} = \frac{\Delta Y}{\Delta G} = \frac{1}{1 - MPC}\]\[k_{T} = \frac{\Delta Y}{\Delta T} = \frac{-MPC}{1 - MPC}\]\[\Delta G_{\text{required}} = \frac{Y^{*} - Y}{k_{G}}\]</div>
+<div class="vars"><dl><dt>\(k_{G}\)</dt><dd>government purchases multiplier</dd><dt>\(k_{T}\)</dt><dd>tax multiplier (negative)</dd><dt>\(\Delta T\)</dt><dd>change in taxes: positive for a tax increase</dd></dl><p>Simple model with a fixed price level and lump-sum taxes. \(|k_T| < k_G\) because part of a tax change is saved. Keep units consistent (trillions vs billions).</p><p><strong>Which one?</strong> Use \(k_G\) for a change in government purchases and \(k_T\) for a change in taxes. A $10 billion tax cut with MPC 0.8 raises GDP by \(-4 \times (-10) = 40\), not 50.</p></div>
+<details class="worked"><summary>Worked example</summary><p>MPC = 0.75. Separately (Set 5 Q20): potential $1.75 trillion, real GDP $1.70 trillion, \(k_G = 2\).</p>\[k_{G} = \frac{1}{1 - 0.75} = 4, \qquad k_{T} = \frac{-0.75}{1 - 0.75} = -3\]\[\Delta G_{\text{required}} = \frac{1.75 - 1.70}{2} = 0.025 \text{ trillion}\]<p>Multipliers <strong>4</strong> and <strong>−3</strong>; purchases must rise <strong>$25 billion</strong>.</p></details>
 <ul>
 <li>The tax multiplier is <strong>negative</strong> and <strong>smaller in absolute value</strong>: a tax cut first raises disposable income, and households save part of it before any spending starts.</li>
-<li>Set 5 Q7: tax multiplier −1.5, taxes rise $20 billion: ΔY = −1.5 × 20 = <strong>−$30 billion</strong>.</li>
-<li>Set 5 Q20: potential $1.75 trillion, real GDP $1.70 trillion, purchases multiplier 2: ΔG = 0.05 trillion / 2 = <strong>$25 billion</strong>. Divide the gap by the multiplier; don't multiply.</li>
+<li>Set 5 Q7: tax multiplier −1.5, taxes rise $20 billion: \(\Delta Y = -1.5 \times 20\) = <strong>−$30 billion</strong>.</li>
+<li>Set 5 Q20: potential $1.75 trillion, real GDP $1.70 trillion, purchases multiplier 2: \(\Delta G = \dfrac{0.05 \text{ trillion}}{2} = 0.025 \text{ trillion}\) = <strong>$25 billion</strong>. Divide the gap by the multiplier; don't multiply.</li>
 <li>With MPC = 0.6: purchases multiplier 2.5, tax multiplier −1.5.</li>
 </ul>
 
@@ -707,7 +769,9 @@
 <div class="callout"><p><strong>Also limiting fiscal policy:</strong> lags. Recognizing a recession, passing legislation and getting money spent takes time, so a stimulus can arrive after the recession is over.</p></div>
 
 <h3>Deficits, surpluses and debt</h3>
-<div class="formula">Budget balance = T − G − TR  (negative = deficit)<br>Deficit as % of GDP = (G + TR − T) / GDP × 100<br>Debt next year ≈ debt this year + this year's deficit</div>
+<div class="formula">\[B = T - G - TR\]\[\text{Deficit as \% of GDP} = \frac{G + TR - T}{\text{Nominal GDP}} \times 100\]\[B^{\text{cyc.\,adj.}} = B + \Delta T_{\text{cycle}} + \Delta TR_{\text{cycle}}\]\[\text{Debt}_{t} \approx \text{Debt}_{t-1} + \text{Deficit}_{t}\]</div>
+<div class="vars"><dl><dt>\(B\)</dt><dd>budget balance (negative = deficit)</dd><dt>\(B^{\text{cyc.\,adj.}}\)</dt><dd>cyclically adjusted balance: the balance if real GDP were at potential</dd><dt>\(\Delta T_{\text{cycle}}\)</dt><dd>tax revenue lost because output is below potential</dd><dt>\(\Delta TR_{\text{cycle}}\)</dt><dd>extra transfer payments (e.g. EI) caused by the downturn</dd></dl><p>Dollars per year, except the GDP share (percent). The deficit is a flow; the debt is a stock.</p></div>
+<details class="worked"><summary>Worked example</summary><p>T = 380, G = 300, TR = 120, nominal GDP = 2,000 ($ billions); last year's debt = 600. Separately (Set 5 Q17): actual deficit 10, revenue 6 lower and transfers 5 higher because of a recession.</p>\[B = 380 - 300 - 120 = -40\]\[\frac{40}{2{,}000} \times 100 = 2\%\]\[\text{Debt} \approx 600 + 40 = 640\]\[B^{\text{cyc.\,adj.}} = -10 + 6 + 5 = +1\]<p>A $40 billion deficit, <strong>2%</strong> of GDP; debt ≈ <strong>$640 billion</strong>; cyclically adjusted balance <strong>+$1 billion</strong>.</p></details>
 <ul>
 <li>The <strong>deficit</strong> is a flow for one year; the <strong>debt</strong> is the stock accumulated from past deficits. Compare deficits across years as a share of GDP.</li>
 <li>The <strong>cyclically adjusted budget balance</strong> is what the balance would be if real GDP were at potential. It strips out automatic stabilizers, showing the discretionary stance.</li>
@@ -730,7 +794,9 @@
 
 <h3>The short-run Phillips curve</h3>
 <p>Plot <strong>inflation</strong> (vertical) against the <strong>unemployment rate</strong> (horizontal). The <strong>short-run Phillips curve (SRPC)</strong> slopes down: when AD grows fast, output rises, unemployment falls and inflation rises; when AD grows slowly, the reverse. Points on one SRPC match points on the AD–AS diagram.</p>
-<div class="formula">Inflation = expected inflation − α × (u − u*)  (+ supply shocks)</div>
+<div class="formula">\[\pi = \pi^{e} - \alpha \left(u - u^{*}\right) \;\; (+\ \text{supply shocks})\]</div>
+<div class="vars"><dl><dt>\(\pi\)</dt><dd>actual inflation, %</dd><dt>\(\pi^{e}\)</dt><dd>expected inflation, %</dd><dt>\(u,\ u^{*}\)</dt><dd>actual and natural unemployment rates, %</dd><dt>\(\alpha\)</dt><dd>a positive constant: the slope of the SRPC</dd></dl><p>A stylized relationship for intuition; the course gives no value for \(\alpha\). When \(u = u^{*}\), \(\pi = \pi^{e}\) (the LRPC).</p></div>
+<details class="worked"><summary>Worked example</summary><p>Expected inflation 2%, natural rate 5%, \(\alpha = 1\); unemployment falls to 3%.</p>\[\pi = 2 - 1 \times (3 - 5) = 2 + 2 = 4\%\]<p>Inflation rises to <strong>4%</strong> (point B on the Phillips figure).</p></details>
 
 <h3>The long-run Phillips curve</h3>
 <ul>
@@ -764,6 +830,9 @@
 <li><strong>Deflation</strong> is dangerous because it raises the real interest rate at any nominal rate (r ≈ i − expected inflation). The response is to ease, and to keep expectations up with credible communication, not to raise rates.</li>
 <li><strong>Leverage</strong> (assets ÷ equity) lets buyers control big assets with little of their own money, amplifying gains and losses. With $100 of assets, $90 of debt and $10 of equity, a 10% fall in the asset's price wipes out all the equity. High leverage fed the housing bubble before 2007–2009.</li>
 </ul>
+<div class="formula">\[\text{Leverage} = \frac{\text{Assets}}{\text{Equity}}\]\[\%\Delta\,\text{Equity} \approx \text{Leverage} \times \%\Delta\,\text{Asset price}\]</div>
+<div class="vars"><dl><dt>\(\text{Equity}\)</dt><dd>the buyer's own money (assets − debt)</dd></dl><p>Leverage is a ratio (no units). The second line ignores interest costs.</p></div>
+<details class="worked"><summary>Worked example</summary><p>A $100 asset bought with $10 of equity and $90 of debt; its price falls 10%.</p>\[\text{Leverage} = \frac{100}{10} = 10\]\[\%\Delta\,\text{Equity} \approx 10 \times (-10\%) = -100\%\]<p>The $10 loss wipes out <strong>all</strong> the equity.</p></details>
 </section>
 
 <!-- ================= Open economy (Ch 14) ================= -->
@@ -782,6 +851,9 @@
 <tr><td><strong>Capital account</strong></td><td>Relatively minor items, such as migrants' transfers and sales or purchases of nonproduced, nonfinancial assets like patents and copyrights. Not the same as the financial account</td></tr>
 </tbody></table></div>
 <p>The three balances sum to zero; a <strong>statistical discrepancy</strong> covers measurement errors. A current account <strong>deficit</strong> is matched by a financial account <strong>surplus</strong>: Canada pays for its excess spending abroad by selling assets to foreigners.</p>
+<div class="formula">\[CA = (X_{g} - M_{g}) + (X_{s} - M_{s}) + (II_{r} - II_{p}) + NTR\]\[FA = \Delta F - \Delta H\]\[CA + FA + KA + SD = 0\]</div>
+<div class="vars"><dl><dt>\(CA\)</dt><dd>current account balance</dd><dt>\(X_{g} - M_{g}\)</dt><dd>trade balance (goods only)</dd><dt>\(X_{s} - M_{s}\)</dt><dd>services balance</dd><dt>\(II_{r},\ II_{p}\)</dt><dd>investment income received from abroad and paid to foreigners</dd><dt>\(NTR\)</dt><dd>net transfers</dd><dt>\(\Delta F\)</dt><dd>increase in foreign holdings of Canadian assets</dd><dt>\(\Delta H\)</dt><dd>increase in Canadian holdings of foreign assets</dd><dt>\(FA\)</dt><dd>financial account balance</dd><dt>\(KA\)</dt><dd>capital account balance</dd><dt>\(SD\)</dt><dd>statistical discrepancy</dd></dl><p>Dollars per period. The sum-to-zero sign convention is the standard textbook one; your materials don't confirm which sign your course uses for the discrepancy.</p></div>
+<details class="worked"><summary>Worked example</summary><p>The table below (capital account = 0).</p>\[CA = (856 - 1{,}108) + (325 - 256)\]\[+ (392 - 315) - 60\]\[= -252 + 69 + 77 - 60 = -166\]\[FA = 1{,}181 - 1{,}040 = 141\]\[SD = -(CA + FA + KA)\]\[= -(-166 + 141 + 0) = 25\]<p>Current account <strong>−166</strong>, financial account <strong>+141</strong>, discrepancy <strong>+25</strong> under this convention.</p></details>
 <p>Worked example (supplement question 5, capital account = 0):</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Item</th><th>Value</th></tr></thead>
@@ -800,14 +872,19 @@
 <ul>
 <li>An <strong>exchange rate</strong> is the price of one currency in another, for example Canadian dollars per euro. In the market for euros, the vertical axis is the price of a euro in Canadian dollars.</li>
 <li>If the rate rises from <strong>$1.34</strong> to <strong>$1.45</strong> per euro, each euro buys more Canadian dollars: the euro has <strong>appreciated</strong> and the Canadian dollar has <strong>depreciated</strong>. Canadian goods become <strong>cheaper</strong> for Europeans (good for Canadian exporters), and European goods become <strong>dearer</strong> for Canadians.</li>
-<li>Converting: at $1.35 per euro, $275 buys 275 / 1.35 = <strong>€203.70</strong>. Divide Canadian dollars by the CAD-per-euro rate; don't multiply.</li>
+<li>Converting: at $1.35 per euro, $275 buys \(\dfrac{275}{1.35}\) = <strong>€203.70</strong>. Divide Canadian dollars by the CAD-per-euro rate; don't multiply.</li>
 </ul>
+<div class="formula">\[\text{Euros} = \frac{\text{Canadian dollars}}{e}\]\[\text{Canadian-dollar price} = \text{euro price} \times e\]</div>
+<div class="vars"><dl><dt>\(e\)</dt><dd>exchange rate in Canadian dollars per euro (e.g. 1.35)</dd></dl><p>A rise in \(e\) means the euro appreciates and the Canadian dollar depreciates.</p></div>
+<details class="worked"><summary>Worked example</summary><p>\(e = 1.35\); a tourist exchanges $275. Separately, a €50 bottle of wine at \(e = 1.45\).</p>\[\frac{275}{1.35} = 203.70 \text{ euros}\]\[50 \times 1.45 = 72.50 \text{ dollars}\]<p><strong>€203.70</strong> (Ch 14 Q10); the wine costs <strong>$72.50</strong>.</p></details>
 <div class="fig" data-fig="fxmarket"></div>
 <p>Demand and supply shift with foreign incomes, relative interest rates, relative prices and <strong>expectations</strong>. If traders expect the euro to <strong>fall</strong> in value, they want fewer euros (demand for euros decreases) and try to sell the euros they hold (supply of euros increases), so the euro depreciates now.</p>
 <div class="fig" data-fig="fxexpect"></div>
 
 <h3>Saving, investment and net foreign investment</h3>
-<div class="formula">Y = C + I + G + NX<br>National saving S = Y − C − G = I + NX<br>NX = net foreign investment (NFI), so  S = I + NFI</div>
+<div class="formula">\[Y = C + I + G + NX\]\[S = Y - C - G = I + NX\]\[NX = NFI \quad\Rightarrow\quad S = I + NFI\]</div>
+<div class="vars"><dl><dt>\(S\)</dt><dd>national saving</dd><dt>\(NFI\)</dt><dd>net foreign investment: Canadian purchases of foreign assets minus foreign purchases of Canadian assets</dd></dl><p>Dollars per period. Negative NFI means foreign saving finances part of Canadian investment.</p></div>
+<details class="worked"><summary>Worked example</summary><p>Y = 2,000, C = 1,300, G = 400, I = 350.</p>\[S = 2{,}000 - 1{,}300 - 400 = 300\]\[NFI = S - I = 300 - 350 = -50 = NX\]<p>Net foreign investment and net exports are both <strong>−50</strong>.</p></details>
 <ul>
 <li><strong>Net foreign investment</strong> is Canadian purchases of foreign assets minus foreign purchases of Canadian assets. Net exports and net foreign investment are <strong>equal</strong>: dollars earned from a trade surplus are used to buy foreign assets.</li>
 <li>If Canada saves less than it invests (S &lt; I), NFI is negative: foreign saving finances part of Canadian investment, and net exports are negative.</li>
@@ -840,44 +917,44 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
 <tbody>
-<tr><td>PPF opportunity cost</td><td>Y given up ÷ extra X gained, read between two points on the PPF</td></tr>
-<tr><td>Equilibrium</td><td>Qd = Qs; above it Qs &gt; Qd (surplus), below it Qd &gt; Qs (shortage)</td></tr>
-<tr><td>GDP (expenditure)</td><td>Y = C + I + G + NX, NX = X − M</td></tr>
-<tr><td>Investment</td><td>business fixed + residential + Δinventories</td></tr>
-<tr><td>Value added</td><td>firm's sales − intermediate inputs bought; Σ = final price</td></tr>
-<tr><td>Nominal GDP</td><td>Σ current price × current quantity</td></tr>
-<tr><td>GDP deflator</td><td>nominal GDP / real GDP × 100</td></tr>
-<tr><td>GNI, NNI</td><td>GNI = GDP + net factor income from abroad; NNI = GNI − depreciation</td></tr>
-<tr><td>Disposable income</td><td>Yd = Y + TR − T</td></tr>
-<tr><td>Unemployment rate</td><td>unemployed / (employed + unemployed) × 100</td></tr>
-<tr><td>Participation rate</td><td>labour force / working-age population × 100</td></tr>
-<tr><td>Natural rate</td><td>frictional + structural; cyclical = actual − natural</td></tr>
-<tr><td>Inflation</td><td>(P_now − P_before) / P_before × 100</td></tr>
-<tr><td>Fixed-basket CPI</td><td>base basket at today's prices / base basket at base prices × 100</td></tr>
-<tr><td>Converting dollars</td><td>value_b = value_a × CPI_b / CPI_a; real wage = nominal / (CPI/100)</td></tr>
-<tr><td>Real interest rate</td><td>r ≈ i − inflation</td></tr>
-<tr><td>Per-capita growth</td><td>≈ real GDP growth − population growth</td></tr>
-<tr><td>Rule of 70</td><td>doubling time ≈ 70 / growth rate (%)</td></tr>
-<tr><td>Compound growth</td><td>(Y_end / Y_start)^(1/n) − 1</td></tr>
-<tr><td>Saving</td><td>S_private = Y + TR − T − C; S_public = T − G − TR; S_national = Y − C − G</td></tr>
-<tr><td>Unplanned inventories</td><td>GDP − planned AE = I_actual − I_planned</td></tr>
-<tr><td>MPC, MPS</td><td>ΔC/ΔYd, ΔS/ΔYd; MPC + MPS = 1</td></tr>
-<tr><td>Spending multiplier</td><td>1 / (1 − MPC) = 1 / MPS</td></tr>
-<tr><td>Tax multiplier</td><td>−MPC / (1 − MPC)</td></tr>
-<tr><td>Required ΔG</td><td>output gap / purchases multiplier</td></tr>
-<tr><td>Output gap</td><td>Y − Y*; % gap = (Y − Y*)/Y* × 100</td></tr>
-<tr><td>Bank balance sheet</td><td>assets = liabilities + net worth</td></tr>
-<tr><td>Reserves</td><td>desired = ratio × deposits; excess = actual − desired</td></tr>
-<tr><td>Simple deposit multiplier</td><td>1 / desired reserve ratio; max Δdeposits = Δreserves / ratio</td></tr>
-<tr><td>Quantity theory</td><td>MV = PY; %ΔM + %ΔV ≈ inflation + %ΔY</td></tr>
-<tr><td>Taylor rule</td><td>r* + inflation + ½(inflation − target) + ½(output gap %)</td></tr>
-<tr><td>Budget balance</td><td>T − G − TR; deficit % = (G + TR − T)/GDP × 100</td></tr>
-<tr><td>Phillips curve</td><td>inflation = expected inflation − α(u − u*)</td></tr>
-<tr><td>Leverage</td><td>assets / equity</td></tr>
-<tr><td>Current account</td><td>trade balance (goods) + services balance + net investment income + net transfers</td></tr>
-<tr><td>Financial account</td><td>increase in foreign holdings of Canadian assets − increase in Canadian holdings of foreign assets</td></tr>
-<tr><td>Open-economy saving</td><td>S = I + NFI; NX = NFI</td></tr>
-<tr><td>Currency conversion</td><td>euros = Canadian $ ÷ (Canadian $ per euro)</td></tr>
+<tr><td>PPF opportunity cost</td><td class="cheat-math">\(\dfrac{\text{units of } Y \text{ given up}}{\text{units of } X \text{ gained}}\)</td></tr>
+<tr><td>Equilibrium</td><td class="cheat-math">\(Q_{d} = Q_{s}\); above it \(Q_{s} &gt; Q_{d}\) (surplus), below it \(Q_{d} &gt; Q_{s}\) (shortage)</td></tr>
+<tr><td>GDP (expenditure)</td><td class="cheat-math">\(Y = C + I + G + NX,\; NX = X - M\)</td></tr>
+<tr><td>Investment</td><td class="cheat-math">\(I = \text{business fixed} + \text{residential} + \Delta\text{inventories}\)</td></tr>
+<tr><td>Value added</td><td class="cheat-math">\(VA = \text{sales} - \text{intermediate inputs};\; \sum VA = \text{final price}\)</td></tr>
+<tr><td>Nominal GDP</td><td class="cheat-math">\(\sum P_{t} \times Q_{t}\); real GDP \(= \sum P_{\text{base}} \times Q_{t}\)</td></tr>
+<tr><td>GDP deflator</td><td class="cheat-math">\(\dfrac{\text{nominal GDP}}{\text{real GDP}} \times 100\)</td></tr>
+<tr><td>GNI, NNI</td><td class="cheat-math">\(\text{GNI} = \text{GDP} + \text{NFIA};\; \text{NNI} = \text{GNI} - \text{depreciation}\)</td></tr>
+<tr><td>Disposable income</td><td class="cheat-math">\(Y_{d} = Y + TR - T\)</td></tr>
+<tr><td>Unemployment rate</td><td class="cheat-math">\(\dfrac{U}{E + U} \times 100\)</td></tr>
+<tr><td>Participation rate</td><td class="cheat-math">\(\dfrac{LF}{\text{working-age population}} \times 100\)</td></tr>
+<tr><td>Natural rate</td><td class="cheat-math">\(u^{*} = u_{\text{frictional}} + u_{\text{structural}};\; u_{\text{cyclical}} = u - u^{*}\)</td></tr>
+<tr><td>Inflation</td><td class="cheat-math">\(\dfrac{P_{t} - P_{t-1}}{P_{t-1}} \times 100\)</td></tr>
+<tr><td>Fixed-basket CPI</td><td class="cheat-math">\(\dfrac{\sum P_{t} Q_{\text{base}}}{\sum P_{\text{base}} Q_{\text{base}}} \times 100\)</td></tr>
+<tr><td>Converting dollars</td><td class="cheat-math">\(V_{b} = V_{a} \times \dfrac{\text{CPI}_{b}}{\text{CPI}_{a}}\); real wage \(= \dfrac{W \times 100}{\text{CPI}}\)</td></tr>
+<tr><td>Real interest rate</td><td class="cheat-math">\(r \approx i - \pi\) (exact: \(1 + r = \dfrac{1 + i}{1 + \pi}\), decimals)</td></tr>
+<tr><td>Per-capita growth</td><td class="cheat-math">\(g_{\text{per capita}} \approx g_{Y} - g_{\text{pop}}\)</td></tr>
+<tr><td>Rule of 70</td><td class="cheat-math">\(\text{doubling time} \approx \dfrac{70}{g}\), \(g\) in %</td></tr>
+<tr><td>Compound growth</td><td class="cheat-math">\(\left[\left(\dfrac{Y_{\text{end}}}{Y_{\text{start}}}\right)^{\frac{1}{n}} - 1\right] \times 100\)</td></tr>
+<tr><td>Saving</td><td class="cheat-math">\(S_{\text{priv}} = Y + TR - T - C;\; S_{\text{pub}} = T - G - TR;\; S_{\text{nat}} = Y - C - G\)</td></tr>
+<tr><td>Unplanned inventories</td><td class="cheat-math">\(Y - AE = I^{\text{actual}} - I^{\text{planned}}\)</td></tr>
+<tr><td>MPC, MPS</td><td class="cheat-math">\(\dfrac{\Delta C}{\Delta Y_{d}},\; \dfrac{\Delta S}{\Delta Y_{d}};\; MPC + MPS = 1\)</td></tr>
+<tr><td>Spending multiplier</td><td class="cheat-math">\(\dfrac{1}{1 - MPC} = \dfrac{1}{MPS}\)</td></tr>
+<tr><td>Tax multiplier</td><td class="cheat-math">\(\dfrac{-MPC}{1 - MPC}\)</td></tr>
+<tr><td>Required ΔG</td><td class="cheat-math">\(\dfrac{Y^{*} - Y}{k_{G}}\)</td></tr>
+<tr><td>Output gap</td><td class="cheat-math">\(Y - Y^{*}\); \(\% \text{ gap} = \dfrac{Y - Y^{*}}{Y^{*}} \times 100\)</td></tr>
+<tr><td>Bank balance sheet</td><td class="cheat-math">\(\text{assets} = \text{liabilities} + \text{net worth}\)</td></tr>
+<tr><td>Reserves</td><td class="cheat-math">\(RR^{d} = rr \times D;\; ER = R - RR^{d}\)</td></tr>
+<tr><td>Simple deposit multiplier</td><td class="cheat-math">\(\dfrac{1}{rr}\); \(\Delta D_{\max} = \dfrac{\Delta R}{rr}\) (\(rr\) as a decimal)</td></tr>
+<tr><td>Quantity theory</td><td class="cheat-math">\(MV = PY;\; \%\Delta M + \%\Delta V \approx \%\Delta P + \%\Delta Y\)</td></tr>
+<tr><td>Taylor rule</td><td class="cheat-math">\(r^{*} + \pi + \dfrac{1}{2}(\pi - \pi^{*}) + \dfrac{1}{2}(\text{output gap \%})\)</td></tr>
+<tr><td>Budget balance</td><td class="cheat-math">\(B = T - G - TR\); deficit % \(= \dfrac{G + TR - T}{\text{GDP}} \times 100\)</td></tr>
+<tr><td>Phillips curve</td><td class="cheat-math">\(\pi = \pi^{e} - \alpha(u - u^{*})\)</td></tr>
+<tr><td>Leverage</td><td class="cheat-math">\(\dfrac{\text{assets}}{\text{equity}}\)</td></tr>
+<tr><td>Current account</td><td class="cheat-math">\((X_{g} - M_{g}) + (X_{s} - M_{s}) + \text{net investment income} + \text{net transfers}\)</td></tr>
+<tr><td>Financial account</td><td class="cheat-math">\(\Delta\text{foreign holdings of Canadian assets} - \Delta\text{Canadian holdings of foreign assets}\)</td></tr>
+<tr><td>Open-economy saving</td><td class="cheat-math">\(S = I + NFI;\; NX = NFI\)</td></tr>
+<tr><td>Currency conversion</td><td class="cheat-math">\(\text{euros} = \dfrac{\text{Canadian dollars}}{\text{CAD per euro}}\)</td></tr>
 </tbody></table></div>
 
 <div class="table-wrap"><table>
@@ -886,7 +963,7 @@
 <tr><td>PPF</td><td>good Y vs good X</td><td>reallocating resources (on the curve)</td><td>more resources, better technology (outward)</td></tr>
 <tr><td>Market supply and demand</td><td>price vs quantity</td><td>the good's own price</td><td>D: income, related prices, tastes, population, expectations. S: input prices, technology, substitutes in production, expectations, number of firms</td></tr>
 <tr><td>Loanable funds</td><td>real interest rate vs funds</td><td>a change in the real rate</td><td>saving incentives, deficits (S); profit expectations (D)</td></tr>
-<tr><td>Per-worker production function</td><td>Y/L vs K/L</td><td>more capital per hour</td><td>technology (up)</td></tr>
+<tr><td>Per-worker production function</td><td>real GDP per hour vs capital per hour</td><td>more capital per hour</td><td>technology (up)</td></tr>
 <tr><td>Consumption function</td><td>C vs Yd</td><td>disposable income</td><td>wealth, expected income, P, interest rate</td></tr>
 <tr><td>Keynesian cross</td><td>planned AE vs real GDP</td><td>real GDP</td><td>any autonomous spending</td></tr>
 <tr><td>AD</td><td>price level vs real GDP</td><td>the price level</td><td>C, I, G, NX at a given P; taxes; interest rates; exchange rate</td></tr>
@@ -909,7 +986,7 @@
 <li>Treating a deflator or CPI of 114 as 14% inflation; dividing by the newer index; using current-year quantities in a fixed-basket CPI.</li>
 <li>Thinking full employment means zero unemployment, or that EI shortens job search in the simple model.</li>
 <li>Adding inflation to the nominal rate instead of subtracting it; confusing percent with percentage points.</li>
-<li>Using 70 × g instead of 70 / g; counting years instead of intervals.</li>
+<li>Using \(70 \times g\) instead of \(\dfrac{70}{g}\); counting years instead of year-to-year intervals.</li>
 <li>Saying a deficit lowers the real interest rate; mixing the deficit (flow) with the debt (stock).</li>
 <li>Reading diminishing returns as "more capital lowers output".</li>
 <li>Calling a change in income a shift of the consumption function, or a change in P a shift of AD.</li>
@@ -929,6 +1006,8 @@
     </div>
   </main>
   <script src="../course.js"></script>
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../assets/common.js"></script>
   <script src="../assets/demokit.js"></script>
   <script src="../assets/demos/econ1100.js"></script>

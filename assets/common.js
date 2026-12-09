@@ -64,12 +64,27 @@
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  /* Minimal inline markdown: `code` and **bold** on escaped text. */
-  function md(s) {
+  /* Math: LaTeX between \( and \) (inline) or \[ and \] (display), rendered with KaTeX
+     (assets/katex). Falls back to the raw LaTeX in <code> if KaTeX isn't loaded. */
+  function tex(t, display) {
+    if (window.katex) {
+      try { return window.katex.renderToString(t, { throwOnError: false, displayMode: !!display }); } catch (e) { /* fall through */ }
+    }
+    return '<code>' + esc(t) + '</code>';
+  }
+  /* Minimal inline markdown: \( math \), \[ display math \], `code` and **bold** on escaped text. */
+  function mdText(s) {
     const parts = String(s).split('`');
     return parts.map((p, i) => {
       if (i % 2 === 1) return '<code>' + esc(p) + '</code>';
       return esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }).join('');
+  }
+  function md(s) {
+    return String(s).split(/(\\\(.+?\\\)|\\\[.+?\\\])/).map(seg => {
+      if (seg.startsWith('\\(') && seg.endsWith('\\)')) return tex(seg.slice(2, -2), false);
+      if (seg.startsWith('\\[') && seg.endsWith('\\]')) return tex(seg.slice(2, -2), true);
+      return mdText(seg);
     }).join('');
   }
 
@@ -348,7 +363,7 @@
 
   window.Study = {
     COURSE, EXAMS, examById, EXAM, CFG: C, ROOT, EXAM_SETTINGS, hasReview,
-    TOPICS, TOPIC_ORDER, store, storeFor, esc, md, shuffle, optionOrder, renderChart, stemHTML, KIND_LABEL,
+    TOPICS, TOPIC_ORDER, store, storeFor, esc, md, tex, shuffle, optionOrder, renderChart, stemHTML, KIND_LABEL,
     daysUntil, daysUntilExam, dateText, countdownHTML, EXAM_DATE, isMulti, credit, fmtCredit
   };
 })();

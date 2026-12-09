@@ -59,3 +59,9 @@ Quiz bank and Exam A show total (graph questions in brackets).
 Exam A rebalance on 2026-12-07: 22 questions out (20 moved to the bank with ids kept; x52 and x61 dropped as near-duplicates), 22 in (x81–x102: 15 for Chapters 2, 3 and 14, 7 graph versions of earlier topics).
 
 Every calculation answer is rechecked by `python3 tools/check_calcs.py`.
+
+### Formulas (audit, Dec 9)
+- All formulas render with KaTeX 0.16.47 (self-hosted in `assets/katex/`): the Read page, cheat sheet, flashcards, quiz and exam explanations, and the demo readouts.
+- Every formula block on the Read page lists its variables (units, % vs decimal, assumptions), says how it differs from similar formulas, and has a worked example. Each example was recalculated in code.
+- Percentages are always ×100. Growth rates in formulas are decimals unless the symbol says (%).
+- Not verified against course material: the Phillips-curve α (stylized), the production function (no numeric form given), and the sign of the Ch 14 Q5 statistical discrepancy (+25 under the sum-to-zero convention).

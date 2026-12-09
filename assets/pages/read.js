@@ -23,3 +23,13 @@
     else el.textContent = 'Missing figure: ' + el.getAttribute('data-fig');
   });
 })();
+
+/* Math on the Read page: \( inline \) and \[ display \] LaTeX, rendered by KaTeX after the figures. */
+(function () {
+  if (window.renderMathInElement) {
+    window.renderMathInElement(document.querySelector('main') || document.body, {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+      throwOnError: false
+    });
+  }
+})();
